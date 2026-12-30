@@ -8,6 +8,7 @@
   <style>
     :root {
       --paper: #F6F3EC;
+      --paper-card: #FAF8F3;
       --paper-tint: #EFECE4;
       --paper-desk: #EAE5DA;
       --ink: #1A1917;
@@ -15,8 +16,8 @@
       --graphite: #66625B;
       --muted: #8E8980;
       --accent: #9E4731;
-      --accent-soft: rgba(158, 71, 49, 0.06);
-      --accent-line: rgba(158, 71, 49, 0.34);
+      --accent-soft: rgba(158, 71, 49, 0.07);
+      --accent-line: rgba(158, 71, 49, 0.36);
       --rule: #DDD7CA;
       --rule-strong: #C9C1B1;
 
@@ -56,7 +57,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.028;
+      opacity: 0.026;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
@@ -77,99 +78,18 @@
       max-width: 500px;
       margin: 0 auto;
       background-color: var(--paper);
-      padding: 0 22px 56px;
+      padding: 0 22px 52px;
     }
 
     @media (max-width: 380px) {
       .edition {
-        padding: 0 18px 48px;
+        padding: 0 16px 46px;
       }
-    }
-
-    /* Sticky Editorial Jump Rail */
-    .sticky-rail {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translate(-50%, -100%);
-      width: 100%;
-      max-width: 500px;
-      z-index: 30;
-      background-color: rgba(246, 243, 236, 0.95);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--rule);
-      padding: 0 18px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .sticky-rail.is-visible {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .sticky-rail-home {
-      font-size: 11.5px;
-      letter-spacing: 0.14em;
-      color: var(--graphite);
-      text-decoration: none;
-      padding: 6px 4px 6px 0;
-    }
-
-    .sticky-rail-home:hover,
-    .sticky-rail-home:active {
-      color: var(--accent);
-    }
-
-    .sticky-rail-nav {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .sticky-rail-link {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      color: var(--graphite);
-      text-decoration: none;
-      padding: 8px 9px;
-      position: relative;
-      transition: color 0.18s ease;
-    }
-
-    .sticky-rail-link::after {
-      content: "";
-      position: absolute;
-      left: 9px;
-      right: 9px;
-      bottom: 4px;
-      height: 1.5px;
-      background-color: var(--accent);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.2s ease;
-    }
-
-    .sticky-rail-link.is-active {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .sticky-rail-link.is-active::after {
-      transform: scaleX(1);
     }
 
     /* Magazine Masthead */
     .masthead {
-      padding-top: 22px;
+      padding-top: 20px;
     }
 
     .folio-bar {
@@ -192,14 +112,14 @@
     }
 
     .masthead-body {
-      padding: 28px 0 24px;
+      padding: 26px 0 22px;
     }
 
     .kicker {
       font-size: 11px;
       letter-spacing: 0.18em;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 500;
     }
 
@@ -214,7 +134,7 @@
 
     .main-title .year-line {
       display: block;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 500;
       letter-spacing: 0.08em;
       color: var(--ink);
@@ -232,7 +152,7 @@
       width: 30px;
       height: 1.5px;
       background-color: var(--accent);
-      margin: 16px 0 14px;
+      margin: 15px 0 13px;
     }
 
     .meta-line {
@@ -247,15 +167,15 @@
       background-color: var(--paper-tint);
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      padding: 16px 18px 17px;
-      margin-bottom: 28px;
+      padding: 15px 17px 16px;
+      margin-bottom: 20px;
     }
 
     .forenote-label {
       font-size: 11px;
       letter-spacing: 0.16em;
       color: var(--graphite);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -275,9 +195,101 @@
       text-align: justify;
     }
 
-    /* Table of Contents */
+    /* Sticky One-Hand Switcher (Version 3 interaction in Version 2 warm paper palette) */
+    .switcher-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      margin: 0 -22px 10px;
+      padding: 12px 22px 10px;
+      background-color: rgba(246, 243, 236, 0.95);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (max-width: 380px) {
+      .switcher-wrap {
+        margin: 0 -16px 10px;
+        padding: 10px 16px 9px;
+      }
+    }
+
+    .switcher-grid {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .switch-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      min-height: 38px;
+      padding: 0 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .switch-btn--all {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .switch-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .switch-btn:active {
+      transform: scale(0.97);
+    }
+
+    .switch-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F5;
+      font-weight: 600;
+    }
+
+    .switcher-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--graphite);
+      letter-spacing: 0.04em;
+    }
+
+    .switcher-status-code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* Quick Index TOC (shown in '全部' mode) */
     .toc {
-      margin-bottom: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .toc.is-hidden {
+      display: none;
     }
 
     .toc-header {
@@ -311,20 +323,26 @@
       border-bottom: 1px solid var(--rule);
     }
 
-    .toc-link {
+    .toc-btn {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
       display: grid;
-      grid-template-columns: 32px 1fr auto;
+      grid-template-columns: 30px 1fr auto;
       align-items: baseline;
       gap: 10px;
-      padding: 13px 2px;
-      text-decoration: none;
+      padding: 12px 2px;
+      text-align: left;
+      cursor: pointer;
       color: var(--ink);
       transition: background-color 0.16s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .toc-link:hover,
-    .toc-link:active {
+    .toc-btn:hover,
+    .toc-btn:active {
       background-color: var(--paper-tint);
     }
 
@@ -351,18 +369,27 @@
 
     /* Plan Editorial Spreads */
     .plans {
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .plan {
-      padding: 38px 0 36px;
+      padding: 34px 0 32px;
       border-bottom: 1px solid var(--rule);
-      scroll-margin-top: 52px;
+      scroll-margin-top: 86px;
+    }
+
+    .plan.is-hidden {
+      display: none;
+    }
+
+    .plan.is-solo {
+      padding-top: 22px;
+      border-bottom: none;
     }
 
     .plan:last-child {
       border-bottom: none;
-      padding-bottom: 24px;
+      padding-bottom: 20px;
     }
 
     .plan-folio {
@@ -408,13 +435,13 @@
       line-height: 1.38;
       letter-spacing: 0.015em;
       color: var(--ink);
-      padding-bottom: 16px;
+      padding-bottom: 15px;
       border-bottom: 1px solid var(--rule);
     }
 
     /* Module Shared */
     .module {
-      padding-top: 20px;
+      padding-top: 19px;
     }
 
     .module-label {
@@ -428,7 +455,7 @@
       margin-bottom: 10px;
     }
 
-    /* Module 1: 3-Column Time Ledger (Zero Orphan Separators) */
+    /* Module 1: 3-Column Time Ledger */
     .time-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -464,80 +491,91 @@
       line-height: 1.35;
     }
 
-    /* Module 2: 地点 (Route Chain + Amap Capsules) */
-    .route-box {
-      background-color: var(--paper-tint);
-      border: 1px solid var(--rule);
-      padding: 13px 14px;
-    }
-
-    .route-chain {
+    /* Module 2: 地点 (Clear Version-3 Tactile Amap Rows in Warm Editorial Paper) */
+    .loc-stack {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 6px;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .loc-pill {
-      display: inline-flex;
+    .loc-row {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 6px 11px 6px 10px;
-      border-radius: 999px;
-      background-color: var(--paper);
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 50px;
+      padding: 10px 12px;
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
       text-decoration: none;
-      font-size: 13px;
-      line-height: 1.38;
-      max-width: 100%;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+      color: var(--ink);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .loc-pill:hover {
+    .loc-row:hover {
       border-color: var(--accent);
-      background-color: #FAF6F0;
+      background-color: #FCF9F4;
     }
 
-    .loc-pill:active {
+    .loc-row:active {
       border-color: var(--accent);
       background-color: var(--accent-soft);
-      transform: scale(0.985);
+      transform: scale(0.99);
     }
 
-    .loc-icon {
+    .loc-row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .loc-step {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--muted);
       flex-shrink: 0;
-      width: 13px;
-      height: 13px;
-      color: var(--accent);
-      display: block;
     }
 
     .loc-name {
+      font-size: 14px;
+      font-weight: 500;
       color: var(--ink);
-      font-weight: 400;
+      line-height: 1.42;
       word-break: break-word;
     }
 
-    .loc-badge {
+    .amap-cta {
       flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-line);
+      background-color: var(--paper);
       color: var(--accent);
-      padding-left: 7px;
-      border-left: 1px solid var(--rule);
-      line-height: 1.1;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
 
-    .route-arrow {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1;
-      padding: 0 2px;
-      user-select: none;
+    .loc-row:hover .amap-cta,
+    .loc-row:active .amap-cta {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F5;
+    }
+
+    .amap-icon {
+      width: 12px;
+      height: 12px;
+      display: block;
       flex-shrink: 0;
     }
 
@@ -674,9 +712,66 @@
       color: var(--muted);
     }
 
+    /* Solo Mode Bottom Pager */
+    .solo-pager {
+      display: none;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .solo-pager.is-visible {
+      display: grid;
+    }
+
+    .pager-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pager-btn:hover:not(:disabled),
+    .pager-btn:active:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .pager-all {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      font-size: 12px;
+      color: var(--graphite);
+      letter-spacing: 0.08em;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
+
+    .pager-all:hover {
+      color: var(--accent);
+    }
+
     /* Footer Colophon */
     .colophon {
-      margin-top: 20px;
+      margin-top: 24px;
       padding-top: 16px;
       border-top: 1.5px solid var(--ink);
       display: flex;
@@ -704,17 +799,6 @@
 </head>
 <body>
 
-  <nav class="sticky-rail" id="stickyRail" aria-label="方案快速跳转">
-    <a class="sticky-rail-home" href="#top">目录</a>
-    <div class="sticky-rail-nav">
-      <a class="sticky-rail-link" href="#plan-01" data-target="plan-01">01</a>
-      <a class="sticky-rail-link" href="#plan-02" data-target="plan-02">02</a>
-      <a class="sticky-rail-link" href="#plan-03" data-target="plan-03">03</a>
-      <a class="sticky-rail-link" href="#plan-04" data-target="plan-04">04</a>
-      <a class="sticky-rail-link" href="#plan-05" data-target="plan-05">05</a>
-    </div>
-  </nav>
-
   <main class="edition" id="top">
     <header class="masthead">
       <div class="folio-bar">
@@ -736,26 +820,43 @@
         <div class="forenote-label">背景提示</div>
         <p class="forenote-text">预报当晚阴有零星小雨、半夜冷空气降温；广州塔、花城广场及北京路无官方倒数活动且有临时交通管控，广州地铁重点线路延时运营至约 01:30。以下五套方案均以室内为主，不含室外散步与商场逛街，晚餐偏清淡不辣，清吧均提供无酒精饮品。点击任意地点可直接调起高德地图查看定位与导航。</p>
       </section>
-
-      <section class="toc" id="toc" aria-label="五套方案目录">
-        <div class="toc-header">
-          <span class="toc-title">五套方案目录速览</span>
-          <span class="toc-sub">INDEX</span>
-        </div>
-        <ul class="toc-list">
-          <li class="toc-item"><a class="toc-link" href="#plan-01"><span class="toc-num">01</span><span class="toc-name">现场喜剧 + 静谧清吧</span><span class="toc-arrow">→</span></a></li>
-          <li class="toc-item"><a class="toc-link" href="#plan-02"><span class="toc-num">02</span><span class="toc-name">室内调香 DIY + 静谧清吧</span><span class="toc-arrow">→</span></a></li>
-          <li class="toc-item"><a class="toc-link" href="#plan-03"><span class="toc-num">03</span><span class="toc-name">跨年音乐会 + 静谧清吧</span><span class="toc-arrow">→</span></a></li>
-          <li class="toc-item"><a class="toc-link" href="#plan-04"><span class="toc-num">04</span><span class="toc-name">跨年档电影 + 音乐清吧</span><span class="toc-arrow">→</span></a></li>
-          <li class="toc-item"><a class="toc-link" href="#plan-05"><span class="toc-num">05</span><span class="toc-name">老洋房清吧 + 珠江暖舱零点游船</span><span class="toc-arrow">→</span></a></li>
-        </ul>
-      </section>
     </header>
 
-    <div class="plans">
+    <!-- Sticky One-Hand Switcher -->
+    <nav class="switcher-wrap" id="switcher" aria-label="方案视图切换">
+      <div class="switcher-grid" role="tablist">
+        <button class="switch-btn switch-btn--all is-active" type="button" data-view="all" aria-selected="true">全部</button>
+        <button class="switch-btn" type="button" data-view="plan-01" aria-selected="false">01</button>
+        <button class="switch-btn" type="button" data-view="plan-02" aria-selected="false">02</button>
+        <button class="switch-btn" type="button" data-view="plan-03" aria-selected="false">03</button>
+        <button class="switch-btn" type="button" data-view="plan-04" aria-selected="false">04</button>
+        <button class="switch-btn" type="button" data-view="plan-05" aria-selected="false">05</button>
+      </div>
+      <div class="switcher-status">
+        <span id="statusLabel">全部 5 套总览</span>
+        <span class="switcher-status-code" id="statusCode">01 – 05</span>
+      </div>
+    </nav>
+
+    <!-- Editorial Index TOC (visible in '全部' view) -->
+    <section class="toc" id="toc" aria-label="五套方案目录">
+      <div class="toc-header">
+        <span class="toc-title">五套方案目录速览</span>
+        <span class="toc-sub">INDEX</span>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="plan-01"><span class="toc-num">01</span><span class="toc-name">现场喜剧 + 静谧清吧</span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="plan-02"><span class="toc-num">02</span><span class="toc-name">室内调香 DIY + 静谧清吧</span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="plan-03"><span class="toc-num">03</span><span class="toc-name">跨年音乐会 + 静谧清吧</span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="plan-04"><span class="toc-num">04</span><span class="toc-name">跨年档电影 + 音乐清吧</span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="plan-05"><span class="toc-num">05</span><span class="toc-name">老洋房清吧 + 珠江暖舱零点游船</span><span class="toc-arrow">→</span></button></li>
+      </ul>
+    </section>
+
+    <div class="plans" id="plansContainer">
 
       <!-- 方案 01 -->
-      <article class="plan" id="plan-01">
+      <article class="plan" id="plan-01" data-title="现场喜剧 + 静谧清吧" data-num="01">
         <div class="plan-folio">
           <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">01</span></div>
           <span class="plan-folio-count">01 / 05</span>
@@ -772,24 +873,20 @@
         </section>
 
         <section class="module">
-          <div class="module-label">地点（点击调起高德地图）</div>
-          <div class="route-box">
-            <div class="route-chain">
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.291090,23.127090&name=%E4%B8%9C%E5%B1%B1%E5%8F%A3%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">东山口安静餐厅</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.307700,23.147950&name=%E5%B9%BF%E4%B8%9C%E8%89%BA%E6%9C%AF%E5%89%A7%E9%99%A2&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">广东艺术剧院（即兴情景喜剧）</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.287820,23.124530&name=%E4%B8%80%E6%96%B9%E4%B8%9C%E5%B1%B1%E6%96%87%E5%88%9B%E5%9B%AD&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">一方东山清吧</span><span class="loc-badge">高德</span>
-              </a>
-            </div>
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.291090,23.127090&name=%E4%B8%9C%E5%B1%B1%E5%8F%A3%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">01</span><span class="loc-name">东山口安静餐厅</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.307700,23.147950&name=%E5%B9%BF%E4%B8%9C%E8%89%BA%E6%9C%AF%E5%89%A7%E9%99%A2&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">02</span><span class="loc-name">广东艺术剧院（即兴情景喜剧）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.287820,23.124530&name=%E4%B8%80%E6%96%B9%E4%B8%9C%E5%B1%B1%E6%96%87%E5%88%9B%E5%9B%AD&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">03</span><span class="loc-name">一方东山清吧</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
           </div>
         </section>
 
@@ -839,7 +936,7 @@
       </article>
 
       <!-- 方案 02 -->
-      <article class="plan" id="plan-02">
+      <article class="plan" id="plan-02" data-title="室内调香 DIY + 静谧清吧" data-num="02">
         <div class="plan-folio">
           <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">02</span></div>
           <span class="plan-folio-count">02 / 05</span>
@@ -856,24 +953,20 @@
         </section>
 
         <section class="module">
-          <div class="module-label">地点（点击调起高德地图）</div>
-          <div class="route-box">
-            <div class="route-chain">
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.317260,23.135050&name=%E5%A4%A9%E6%B2%B3%E5%9F%8E%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">天河城 6F 宴江南（江浙菜）</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.318500,23.133200&name=%E5%85%AD%E8%BF%90%E4%B8%89%E8%A1%97%E8%B0%83%E9%A6%99%E5%AE%A4&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">六运三街室内调香室</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.317610,23.132860&name=%E5%85%AD%E8%BF%90%E5%B0%8F%E5%8C%BA%E6%B8%85%E5%90%A7&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">六运内巷清吧</span><span class="loc-badge">高德</span>
-              </a>
-            </div>
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.317260,23.135050&name=%E5%A4%A9%E6%B2%B3%E5%9F%8E%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">01</span><span class="loc-name">天河城 6F 宴江南（江浙菜）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.318500,23.133200&name=%E5%85%AD%E8%BF%90%E4%B8%89%E8%A1%97%E8%B0%83%E9%A6%99%E5%AE%A4&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">02</span><span class="loc-name">六运三街室内调香室</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.317610,23.132860&name=%E5%85%AD%E8%BF%90%E5%B0%8F%E5%8C%BA%E6%B8%85%E5%90%A7&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">03</span><span class="loc-name">六运内巷清吧</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
           </div>
         </section>
 
@@ -924,7 +1017,7 @@
       </article>
 
       <!-- 方案 03 -->
-      <article class="plan" id="plan-03">
+      <article class="plan" id="plan-03" data-title="跨年音乐会 + 静谧清吧" data-num="03">
         <div class="plan-folio">
           <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">03</span></div>
           <span class="plan-folio-count">03 / 05</span>
@@ -941,24 +1034,20 @@
         </section>
 
         <section class="module">
-          <div class="module-label">地点（点击调起高德地图）</div>
-          <div class="route-box">
-            <div class="route-chain">
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.319260,23.134820&name=%E5%A4%A9%E7%8E%AF%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">天环中餐厅</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.321600,23.134640&name=%E6%AD%A3%E4%BD%B3%E5%A4%A7%E5%89%A7%E9%99%A2&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">正佳大剧院（《天空之城》新年视听音乐会）</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.317610,23.132860&name=%E5%85%AD%E8%BF%90%E5%B0%8F%E5%8C%BA%E6%B8%85%E5%90%A7&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">六运内巷清吧</span><span class="loc-badge">高德</span>
-              </a>
-            </div>
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.319260,23.134820&name=%E5%A4%A9%E7%8E%AF%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">01</span><span class="loc-name">天环中餐厅</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.321600,23.134640&name=%E6%AD%A3%E4%BD%B3%E5%A4%A7%E5%89%A7%E9%99%A2&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">02</span><span class="loc-name">正佳大剧院（《天空之城》新年视听音乐会）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.317610,23.132860&name=%E5%85%AD%E8%BF%90%E5%B0%8F%E5%8C%BA%E6%B8%85%E5%90%A7&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">03</span><span class="loc-name">六运内巷清吧</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
           </div>
         </section>
 
@@ -1008,7 +1097,7 @@
       </article>
 
       <!-- 方案 04 -->
-      <article class="plan" id="plan-04">
+      <article class="plan" id="plan-04" data-title="跨年档电影 + 音乐清吧" data-num="04">
         <div class="plan-folio">
           <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">04</span></div>
           <span class="plan-folio-count">04 / 05</span>
@@ -1025,24 +1114,20 @@
         </section>
 
         <section class="module">
-          <div class="module-label">地点（点击调起高德地图）</div>
-          <div class="route-box">
-            <div class="route-chain">
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.340410,23.120070&name=%E6%98%8E%E6%97%A5%E5%AE%B6%E5%BA%AD%E6%96%99%E7%90%86%28%E7%8F%A0%E6%B1%9F%E6%96%B0%E5%9F%8E%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">明日家庭料理（珠江新城店）</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.333000,23.124000&name=%E5%A4%A9%E6%B2%B3%E9%A2%86%E5%B1%95%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">天河领展广场影城（原太阳新天地）</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.330380,23.103690&name=VAG%20Music%20Lounge&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">VAG Music Lounge（磨碟沙大街 118 号）</span><span class="loc-badge">高德</span>
-              </a>
-            </div>
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.340410,23.120070&name=%E6%98%8E%E6%97%A5%E5%AE%B6%E5%BA%AD%E6%96%99%E7%90%86%28%E7%8F%A0%E6%B1%9F%E6%96%B0%E5%9F%8E%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">01</span><span class="loc-name">明日家庭料理（珠江新城店）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.333000,23.124000&name=%E5%A4%A9%E6%B2%B3%E9%A2%86%E5%B1%95%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">02</span><span class="loc-name">天河领展广场影城（原太阳新天地）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.330380,23.103690&name=VAG%20Music%20Lounge&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">03</span><span class="loc-name">VAG Music Lounge（磨碟沙大街 118 号）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
           </div>
         </section>
 
@@ -1092,7 +1177,7 @@
       </article>
 
       <!-- 方案 05 -->
-      <article class="plan" id="plan-05">
+      <article class="plan" id="plan-05" data-title="老洋房清吧 + 珠江暖舱零点游船" data-num="05">
         <div class="plan-folio">
           <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">05</span></div>
           <span class="plan-folio-count">05 / 05</span>
@@ -1109,24 +1194,20 @@
         </section>
 
         <section class="module">
-          <div class="module-label">地点（点击调起高德地图）</div>
-          <div class="route-box">
-            <div class="route-chain">
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.291090,23.127090&name=%E4%B8%9C%E5%B1%B1%E5%8F%A3%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">东山口安静餐厅</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.287820,23.124530&name=%E4%B8%80%E6%96%B9%E4%B8%9C%E5%B1%B1%E6%96%87%E5%88%9B%E5%9B%AD&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">一方东山老洋房清吧</span><span class="loc-badge">高德</span>
-              </a>
-              <span class="route-arrow">→</span>
-              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.284000,23.116000&name=%E5%A4%A7%E6%B2%99%E5%A4%B4%E7%A0%81%E5%A4%B4&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
-                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
-                <span class="loc-name">大沙头码头（珠江夜游）</span><span class="loc-badge">高德</span>
-              </a>
-            </div>
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.291090,23.127090&name=%E4%B8%9C%E5%B1%B1%E5%8F%A3%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">01</span><span class="loc-name">东山口安静餐厅</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.287820,23.124530&name=%E4%B8%80%E6%96%B9%E4%B8%9C%E5%B1%B1%E6%96%87%E5%88%9B%E5%9B%AD&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">02</span><span class="loc-name">一方东山老洋房清吧</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.284000,23.116000&name=%E5%A4%A7%E6%B2%99%E5%A4%B4%E7%A0%81%E5%A4%B4&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left"><span class="loc-step">03</span><span class="loc-name">大沙头码头（珠江夜游）</span></span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
           </div>
         </section>
 
@@ -1178,6 +1259,13 @@
 
     </div>
 
+    <!-- Bottom Pager for Single-Plan Mode -->
+    <div class="solo-pager" id="soloPager">
+      <button class="pager-btn" type="button" id="prevBtn">← 上一套</button>
+      <button class="pager-all" type="button" id="backAllBtn">查看全部</button>
+      <button class="pager-btn" type="button" id="nextBtn">下一套 →</button>
+    </div>
+
     <footer class="colophon">
       <span>GUANGZHOU · 2026.12.31</span>
       <a class="back-top" href="#top">返回顶部 ↑</a>
@@ -1186,29 +1274,101 @@
 
   <script>
     (function () {
-      const rail = document.getElementById('stickyRail');
+      const switchBtns = Array.from(document.querySelectorAll('.switch-btn'));
       const toc = document.getElementById('toc');
+      const tocBtns = Array.from(document.querySelectorAll('.toc-btn'));
       const plans = Array.from(document.querySelectorAll('.plan'));
-      const navLinks = Array.from(document.querySelectorAll('.sticky-rail-link'));
+      const statusLabel = document.getElementById('statusLabel');
+      const statusCode = document.getElementById('statusCode');
+      const switcher = document.getElementById('switcher');
+      const soloPager = document.getElementById('soloPager');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const backAllBtn = document.getElementById('backAllBtn');
+      const plansContainer = document.getElementById('plansContainer');
 
-      function updateRail() {
-        const tocBottom = toc.getBoundingClientRect().bottom;
-        rail.classList.toggle('is-visible', tocBottom < 12);
+      const planIds = plans.map(p => p.id);
+      let currentView = 'all';
 
-        let currentId = plans[0].id;
-        for (const p of plans) {
-          if (p.getBoundingClientRect().top <= 120) {
-            currentId = p.id;
-          }
+      function setView(view, shouldScroll) {
+        currentView = view;
+        switchBtns.forEach(btn => {
+          const active = btn.dataset.view === view;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (view === 'all') {
+          toc.classList.remove('is-hidden');
+          soloPager.classList.remove('is-visible');
+          plans.forEach(p => {
+            p.classList.remove('is-hidden', 'is-solo');
+          });
+          statusLabel.textContent = '全部 5 套总览';
+          statusCode.textContent = '01 – 05';
+        } else {
+          toc.classList.add('is-hidden');
+          soloPager.classList.add('is-visible');
+          const idx = planIds.indexOf(view);
+          plans.forEach(p => {
+            const match = p.id === view;
+            p.classList.toggle('is-hidden', !match);
+            p.classList.toggle('is-solo', match);
+          });
+          const activePlan = plans[idx];
+          statusLabel.textContent = '方案 ' + activePlan.dataset.num + ' · ' + activePlan.dataset.title;
+          statusCode.textContent = activePlan.dataset.num + ' / 05';
+          prevBtn.disabled = idx <= 0;
+          nextBtn.disabled = idx >= plans.length - 1;
         }
-        for (const link of navLinks) {
-          link.classList.toggle('is-active', link.dataset.target === currentId);
+
+        if (shouldScroll) {
+          const y = switcher.getBoundingClientRect().top + window.scrollY - 6;
+          if (window.scrollY > y || view !== 'all') {
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }
         }
       }
 
-      window.addEventListener('scroll', updateRail, { passive: true });
-      window.addEventListener('resize', updateRail, { passive: true });
-      updateRail();
+      switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.view, true));
+      });
+
+      tocBtns.forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.jump, true));
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const idx = planIds.indexOf(currentView);
+        if (idx > 0) setView(planIds[idx - 1], true);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const idx = planIds.indexOf(currentView);
+        if (idx >= 0 && idx < planIds.length - 1) setView(planIds[idx + 1], true);
+      });
+
+      backAllBtn.addEventListener('click', () => setView('all', true));
+
+      // Gentle horizontal swipe in solo plan mode
+      let startX = 0, startY = 0;
+      plansContainer.addEventListener('touchstart', e => {
+        if (currentView === 'all' || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      plansContainer.addEventListener('touchend', e => {
+        if (currentView === 'all' || !startX) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = 0;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const idx = planIds.indexOf(currentView);
+          if (dx < 0 && idx < planIds.length - 1) setView(planIds[idx + 1], true);
+          if (dx > 0 && idx > 0) setView(planIds[idx - 1], true);
+        }
+      }, { passive: true });
     })();
   </script>
 </body>
