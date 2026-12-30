@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>2026 → 2027 广州跨年夜方案对比</title>
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-tint: #EFECE4;
+      --paper-desk: #EAE5DA;
+      --ink: #1A1917;
+      --ink-soft: #4A4742;
+      --graphite: #66625B;
+      --muted: #8E8980;
+      --accent: #9E4731;
+      --accent-soft: rgba(158, 71, 49, 0.06);
+      --accent-line: rgba(158, 71, 49, 0.34);
+      --rule: #DDD7CA;
+      --rule-strong: #C9C1B1;
+
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+      background-color: var(--paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    @media (min-width: 540px) {
+      html, body {
+        background-color: var(--paper-desk);
+      }
+      .edition {
+        margin: 28px auto 48px;
+        border: 1px solid var(--rule);
+        box-shadow: 0 1px 2px rgba(26, 25, 23, 0.04), 0 14px 36px rgba(26, 25, 23, 0.04);
+      }
+    }
+
+    .edition {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      padding: 0 22px 56px;
+    }
+
+    @media (max-width: 380px) {
+      .edition {
+        padding: 0 18px 48px;
+      }
+    }
+
+    /* Sticky Editorial Jump Rail */
+    .sticky-rail {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      width: 100%;
+      max-width: 500px;
+      z-index: 30;
+      background-color: rgba(246, 243, 236, 0.95);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 18px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sticky-rail.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sticky-rail-home {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--graphite);
+      text-decoration: none;
+      padding: 6px 4px 6px 0;
+    }
+
+    .sticky-rail-home:hover,
+    .sticky-rail-home:active {
+      color: var(--accent);
+    }
+
+    .sticky-rail-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .sticky-rail-link {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--graphite);
+      text-decoration: none;
+      padding: 8px 9px;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .sticky-rail-link::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      bottom: 4px;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .sticky-rail-link.is-active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sticky-rail-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Magazine Masthead */
+    .masthead {
+      padding-top: 22px;
+    }
+
+    .folio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--graphite);
+      text-transform: uppercase;
+    }
+
+    .folio-accent {
+      color: var(--accent);
+    }
+
+    .masthead-body {
+      padding: 28px 0 24px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.34;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .main-title .year-line {
+      display: block;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main-title .arrow {
+      color: var(--accent);
+      font-weight: 400;
+      margin: 0 3px;
+    }
+
+    .title-rule {
+      width: 30px;
+      height: 1.5px;
+      background-color: var(--accent);
+      margin: 16px 0 14px;
+    }
+
+    .meta-line {
+      font-size: 13px;
+      color: var(--graphite);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Forenote */
+    .forenote {
+      background-color: var(--paper-tint);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 18px 17px;
+      margin-bottom: 28px;
+    }
+
+    .forenote-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--graphite);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .forenote-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--rule);
+    }
+
+    .forenote-text {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      text-align: justify;
+    }
+
+    /* Table of Contents */
+    .toc {
+      margin-bottom: 10px;
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 9px 0 8px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    .toc-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: baseline;
+      gap: 10px;
+      padding: 13px 2px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toc-link:hover,
+    .toc-link:active {
+      background-color: var(--paper-tint);
+    }
+
+    .toc-num {
+      font-family: var(--font-serif);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .toc-name {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .toc-arrow {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Plan Editorial Spreads */
+    .plans {
+      margin-top: 8px;
+    }
+
+    .plan {
+      padding: 38px 0 36px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 52px;
+    }
+
+    .plan:last-child {
+      border-bottom: none;
+      padding-bottom: 24px;
+    }
+
+    .plan-folio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .plan-index {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .plan-index-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--graphite);
+    }
+
+    .plan-index-num {
+      font-family: var(--font-serif);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .plan-folio-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .plan-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Module Shared */
+    .module {
+      padding-top: 20px;
+    }
+
+    .module-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--graphite);
+      margin-bottom: 10px;
+    }
+
+    /* Module 1: 3-Column Time Ledger (Zero Orphan Separators) */
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--paper-tint);
+    }
+
+    .time-cell {
+      padding: 10px 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .time-cell + .time-cell {
+      border-left: 1px solid var(--rule);
+    }
+
+    .time-range {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .time-stage {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    /* Module 2: 地点 (Route Chain + Amap Capsules) */
+    .route-box {
+      background-color: var(--paper-tint);
+      border: 1px solid var(--rule);
+      padding: 13px 14px;
+    }
+
+    .route-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 6px;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 11px 6px 10px;
+      border-radius: 999px;
+      background-color: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.38;
+      max-width: 100%;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .loc-pill:hover {
+      border-color: var(--accent);
+      background-color: #FAF6F0;
+    }
+
+    .loc-pill:active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: scale(0.985);
+    }
+
+    .loc-icon {
+      flex-shrink: 0;
+      width: 13px;
+      height: 13px;
+      color: var(--accent);
+      display: block;
+    }
+
+    .loc-name {
+      color: var(--ink);
+      font-weight: 400;
+      word-break: break-word;
+    }
+
+    .loc-badge {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-left: 7px;
+      border-left: 1px solid var(--rule);
+      line-height: 1.1;
+    }
+
+    .route-arrow {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+      padding: 0 2px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    /* Module 3: 地点说明 (Objective Monocle-Style Venue Notes) */
+    .venue-notes {
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .venue-note {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .venue-step {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .venue-body {
+      min-width: 0;
+    }
+
+    .venue-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
+
+    .venue-desc {
+      font-size: 13.5px;
+      line-height: 1.74;
+      color: var(--ink-soft);
+      text-align: justify;
+    }
+
+    /* Module 4 & 5: 优点 / 缺点 */
+    .eval-pair {
+      margin-top: 20px;
+    }
+
+    .eval-band {
+      padding-top: 2px;
+    }
+
+    .eval-band + .eval-band {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .eval-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      margin-bottom: 9px;
+    }
+
+    .eval-heading::before {
+      content: "";
+      display: inline-block;
+      width: 14px;
+      height: 1.5px;
+    }
+
+    .eval-heading--pros {
+      color: var(--accent);
+    }
+
+    .eval-heading--pros::before {
+      background-color: var(--accent);
+    }
+
+    .eval-heading--cons {
+      color: var(--graphite);
+    }
+
+    .eval-heading--cons::before {
+      background-color: var(--muted);
+    }
+
+    .eval-list {
+      list-style: none;
+    }
+
+    .eval-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 1.76;
+    }
+
+    .eval-list li + li {
+      margin-top: 7px;
+    }
+
+    .eval-list--pros li {
+      color: var(--ink);
+    }
+
+    .eval-list--pros li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .eval-list--cons li {
+      color: var(--graphite);
+    }
+
+    .eval-list--cons li::before {
+      content: "−";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .back-top {
+      color: var(--graphite);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+
+    .back-top:hover,
+    .back-top:active {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sticky-rail" id="stickyRail" aria-label="方案快速跳转">
+    <a class="sticky-rail-home" href="#top">目录</a>
+    <div class="sticky-rail-nav">
+      <a class="sticky-rail-link" href="#plan-01" data-target="plan-01">01</a>
+      <a class="sticky-rail-link" href="#plan-02" data-target="plan-02">02</a>
+      <a class="sticky-rail-link" href="#plan-03" data-target="plan-03">03</a>
+      <a class="sticky-rail-link" href="#plan-04" data-target="plan-04">04</a>
+      <a class="sticky-rail-link" href="#plan-05" data-target="plan-05">05</a>
+    </div>
+  </nav>
+
+  <main class="edition" id="top">
+    <header class="masthead">
+      <div class="folio-bar">
+        <span>GUANGZHOU · NYE GUIDE</span>
+        <span><span class="folio-accent">NO. 01–05</span> / 2026.12.31</span>
+      </div>
+
+      <div class="masthead-body">
+        <div class="kicker">跨年夜行程参考</div>
+        <h1 class="main-title">
+          <span class="year-line">2026 <span class="arrow">→</span> 2027</span>
+          广州跨年夜方案对比
+        </h1>
+        <div class="title-rule"></div>
+        <p class="meta-line">2026 年 12 月 31 日（周四） · 18:15 – 次日 00:35 左右</p>
+      </div>
+
+      <section class="forenote" aria-label="背景提示">
+        <div class="forenote-label">背景提示</div>
+        <p class="forenote-text">预报当晚阴有零星小雨、半夜冷空气降温；广州塔、花城广场及北京路无官方倒数活动且有临时交通管控，广州地铁重点线路延时运营至约 01:30。以下五套方案均以室内为主，不含室外散步与商场逛街，晚餐偏清淡不辣，清吧均提供无酒精饮品。点击任意地点可直接调起高德地图查看定位与导航。</p>
+      </section>
+
+      <section class="toc" id="toc" aria-label="五套方案目录">
+        <div class="toc-header">
+          <span class="toc-title">五套方案目录速览</span>
+          <span class="toc-sub">INDEX</span>
+        </div>
+        <ul class="toc-list">
+          <li class="toc-item"><a class="toc-link" href="#plan-01"><span class="toc-num">01</span><span class="toc-name">现场喜剧 + 静谧清吧</span><span class="toc-arrow">→</span></a></li>
+          <li class="toc-item"><a class="toc-link" href="#plan-02"><span class="toc-num">02</span><span class="toc-name">室内调香 DIY + 静谧清吧</span><span class="toc-arrow">→</span></a></li>
+          <li class="toc-item"><a class="toc-link" href="#plan-03"><span class="toc-num">03</span><span class="toc-name">跨年音乐会 + 静谧清吧</span><span class="toc-arrow">→</span></a></li>
+          <li class="toc-item"><a class="toc-link" href="#plan-04"><span class="toc-num">04</span><span class="toc-name">跨年档电影 + 音乐清吧</span><span class="toc-arrow">→</span></a></li>
+          <li class="toc-item"><a class="toc-link" href="#plan-05"><span class="toc-num">05</span><span class="toc-name">老洋房清吧 + 珠江暖舱零点游船</span><span class="toc-arrow">→</span></a></li>
+        </ul>
+      </section>
+    </header>
+
+    <div class="plans">
+
+      <!-- 方案 01 -->
+      <article class="plan" id="plan-01">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">01</span></div>
+          <span class="plan-folio-count">01 / 05</span>
+        </div>
+        <h2 class="plan-title">现场喜剧 + 静谧清吧</h2>
+
+        <section class="module">
+          <div class="module-label">时间</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">18:15–19:30</span><span class="time-stage">晚餐</span></div>
+            <div class="time-cell"><span class="time-range">20:00–21:40</span><span class="time-stage">演出</span></div>
+            <div class="time-cell"><span class="time-range">22:00–00:35</span><span class="time-stage">清吧</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击调起高德地图）</div>
+          <div class="route-box">
+            <div class="route-chain">
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.291090,23.127090&name=%E4%B8%9C%E5%B1%B1%E5%8F%A3%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">东山口安静餐厅</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.307700,23.147950&name=%E5%B9%BF%E4%B8%9C%E8%89%BA%E6%9C%AF%E5%89%A7%E9%99%A2&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">广东艺术剧院（即兴情景喜剧）</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.287820,23.124530&name=%E4%B8%80%E6%96%B9%E4%B8%9C%E5%B1%B1%E6%96%87%E5%88%9B%E5%9B%AD&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">一方东山清吧</span><span class="loc-badge">高德</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点说明</div>
+          <ol class="venue-notes">
+            <li class="venue-note">
+              <span class="venue-step">01</span>
+              <div class="venue-body">
+                <div class="venue-title">东山口安静餐厅（简·东山小厨 / 新河浦洋房小馆）</div>
+                <p class="venue-desc">提供广府家常粤菜（烧鹅、白切鸡、粉丝虾煲）或意式西餐（手工意面、甜品），入座点餐用餐与聊天。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">02</span>
+              <div class="venue-body">
+                <div class="venue-title">广东艺术剧院</div>
+                <p class="venue-desc">专业室内剧场，当晚 20:00 上演幽默油条喜剧《失控玩家》即兴情景喜剧，以演员依据现场观众点题即兴发挥和互动表演为主。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">03</span>
+              <div class="venue-body">
+                <div class="venue-title">一方东山清吧（Aisingioro Home）</div>
+                <p class="venue-desc">位于东山口民国红砖洋房文创园内的日咖夜酒空间，室内设散台与露台，提供中式风味鸡尾酒、咖啡及无酒精热饮。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>现场互动强、笑点密集，全程室内保暖</li>
+              <li>避开天河核心商圈人潮，散场返程约 15 分钟</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>跨年夜演出余票较紧，需要尽早确认锁票</li>
+              <li>两段转场需短途打车（各约 10–15 分钟）</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 方案 02 -->
+      <article class="plan" id="plan-02">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">02</span></div>
+          <span class="plan-folio-count">02 / 05</span>
+        </div>
+        <h2 class="plan-title">室内调香 DIY + 静谧清吧</h2>
+
+        <section class="module">
+          <div class="module-label">时间</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">18:15–19:40</span><span class="time-stage">晚餐</span></div>
+            <div class="time-cell"><span class="time-range">20:00–21:30</span><span class="time-stage">调香体验</span></div>
+            <div class="time-cell"><span class="time-range">21:45–00:35</span><span class="time-stage">清吧</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击调起高德地图）</div>
+          <div class="route-box">
+            <div class="route-chain">
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.317260,23.135050&name=%E5%A4%A9%E6%B2%B3%E5%9F%8E%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">天河城 6F 宴江南（江浙菜）</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.318500,23.133200&name=%E5%85%AD%E8%BF%90%E4%B8%89%E8%A1%97%E8%B0%83%E9%A6%99%E5%AE%A4&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">六运三街室内调香室</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.317610,23.132860&name=%E5%85%AD%E8%BF%90%E5%B0%8F%E5%8C%BA%E6%B8%85%E5%90%A7&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">六运内巷清吧</span><span class="loc-badge">高德</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点说明</div>
+          <ol class="venue-notes">
+            <li class="venue-note">
+              <span class="venue-step">01</span>
+              <div class="venue-body">
+                <div class="venue-title">天河城 6F 宴江南</div>
+                <p class="venue-desc">江浙杭帮菜餐厅，设独立卡座区，菜品包含龙井虾仁、西湖牛肉羹、清蒸河鲜及江南点心。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">02</span>
+              <div class="venue-body">
+                <div class="venue-title">六运三街室内调香室（拾豆艺术空间）</div>
+                <p class="venue-desc">室内手作工作室，陈列数十种前中后调香精原料，可在老师指导下试闻、配比并装瓶贴标，制作一瓶当晚带走的香水。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">03</span>
+              <div class="venue-body">
+                <div class="venue-title">六运内巷清吧（KEYCUP Bar / 温室效应）</div>
+                <p class="venue-desc">位于居民区小巷内的日咖夜酒小馆，设吧台与少量散台，提供茶香/果香鸡尾酒、咖啡与无酒精特调。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>三站全在 300 米步行圈内，零车程转场，不受跨年夜路面堵车影响</li>
+              <li>调香过程干净、当晚即可带走成品，散场返程天河石牌片区约 10 分钟</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>需提前预约 20:00 调香双人场次</li>
+              <li>属于偏静态的手工体验，若更偏好热闹观演类活动可能会觉得节奏较慢</li>
+              <li>散场需避开体育西地铁口人流，往体育东路一侧打车更顺畅</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 方案 03 -->
+      <article class="plan" id="plan-03">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">03</span></div>
+          <span class="plan-folio-count">03 / 05</span>
+        </div>
+        <h2 class="plan-title">跨年音乐会 + 静谧清吧</h2>
+
+        <section class="module">
+          <div class="module-label">时间</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">18:15–19:35</span><span class="time-stage">晚餐</span></div>
+            <div class="time-cell"><span class="time-range">20:00–21:45</span><span class="time-stage">音乐会</span></div>
+            <div class="time-cell"><span class="time-range">22:00–00:35</span><span class="time-stage">清吧</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击调起高德地图）</div>
+          <div class="route-box">
+            <div class="route-chain">
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.319260,23.134820&name=%E5%A4%A9%E7%8E%AF%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">天环中餐厅</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.321600,23.134640&name=%E6%AD%A3%E4%BD%B3%E5%A4%A7%E5%89%A7%E9%99%A2&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">正佳大剧院（《天空之城》新年视听音乐会）</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.317610,23.132860&name=%E5%85%AD%E8%BF%90%E5%B0%8F%E5%8C%BA%E6%B8%85%E5%90%A7&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">六运内巷清吧</span><span class="loc-badge">高德</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点说明</div>
+          <ol class="venue-notes">
+            <li class="venue-note">
+              <span class="venue-step">01</span>
+              <div class="venue-body">
+                <div class="venue-title">天环中餐厅（蔓蒔 MAYS / 小炳胜）</div>
+                <p class="venue-desc">天环广场内两家偏静谧的餐厅，前者主打菌菇与时蔬创意素食，后者主打新派广府粤菜与点心。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">02</span>
+              <div class="venue-body">
+                <div class="venue-title">正佳大剧院</div>
+                <p class="venue-desc">位于正佳广场 7 楼的百老汇式室内剧场，当晚 20:00 上演《天空之城》宫崎骏与久石让新年视听音乐会，以现场器乐合奏经典动画配乐为主。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">03</span>
+              <div class="venue-body">
+                <div class="venue-title">六运内巷清吧（KEYCUP Bar / 温室效应）</div>
+                <p class="venue-desc">居民区小巷内的独立小酒馆，设吧台与少量散台，提供低度鸡尾酒、咖啡与无酒精饮品，适合演出结束后落座聊天。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>跨年仪式感与文化质感较强，曲目熟悉易共鸣，全程室内恒温</li>
+              <li>三站步行约 4–5 分钟串联（总步行约 700 米），无需中途打车，票源相对宽松</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>观演期间约 1.5–2 小时不便交谈，交流集中在晚餐与演出后的清吧时段</li>
+              <li>散场需避开体育西路口人流，往体育东路一侧打车更顺畅</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 方案 04 -->
+      <article class="plan" id="plan-04">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">04</span></div>
+          <span class="plan-folio-count">04 / 05</span>
+        </div>
+        <h2 class="plan-title">跨年档电影 + 音乐清吧</h2>
+
+        <section class="module">
+          <div class="module-label">时间</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">18:15–19:40</span><span class="time-stage">晚餐</span></div>
+            <div class="time-cell"><span class="time-range">20:00–22:00</span><span class="time-stage">电影</span></div>
+            <div class="time-cell"><span class="time-range">22:15–00:35</span><span class="time-stage">清吧</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击调起高德地图）</div>
+          <div class="route-box">
+            <div class="route-chain">
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.340410,23.120070&name=%E6%98%8E%E6%97%A5%E5%AE%B6%E5%BA%AD%E6%96%99%E7%90%86%28%E7%8F%A0%E6%B1%9F%E6%96%B0%E5%9F%8E%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">明日家庭料理（珠江新城店）</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.333000,23.124000&name=%E5%A4%A9%E6%B2%B3%E9%A2%86%E5%B1%95%E5%B9%BF%E5%9C%BA&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">天河领展广场影城（原太阳新天地）</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.330380,23.103690&name=VAG%20Music%20Lounge&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">VAG Music Lounge（磨碟沙大街 118 号）</span><span class="loc-badge">高德</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点说明</div>
+          <ol class="venue-notes">
+            <li class="venue-note">
+              <span class="venue-step">01</span>
+              <div class="venue-body">
+                <div class="venue-title">明日家庭料理（珠江新城店）</div>
+                <p class="venue-desc">位于潭村社区内的两层原木日式小楼，提供和风定食、梅子排骨、蛋卷、照烧及清淡小食。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">02</span>
+              <div class="venue-body">
+                <div class="venue-title">天河领展广场影城（原太阳新天地）</div>
+                <p class="venue-desc">综合商场内的常规影院，20:00 档放映 2026 跨年档影片（如《活久久》《见春天》《五月天 5525 大电影》等），可在影厅内观影。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">03</span>
+              <div class="venue-body">
+                <div class="venue-title">VAG Music Lounge（磨碟沙大街 118 号）</div>
+                <p class="venue-desc">位于琶醍片区的音乐会客厅，融合现场 Live 乐队/歌手演出、鸡尾酒、无酒精饮品及意式简餐，可边听现场音乐边小酌跨年。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>晚餐藏在社区独栋小楼，远离商场嘈杂；步行约 10 分钟即达影院，影票最好订</li>
+              <li>后半场 VAG Music Lounge 融合现场音乐与清吧体验，与石牌及海珠东均仅隔一江，返程距离短</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>观影期间约 2 小时不便交谈，且电影形式相对日常</li>
+              <li>影院至清吧需跨江短途转场（直线约 2.3 km），且磨碟沙/琶醍片区跨年夜可能有临时交通管控，进出需留意实时路况或乘地铁</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 方案 05 -->
+      <article class="plan" id="plan-05">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">方案</span><span class="plan-index-num">05</span></div>
+          <span class="plan-folio-count">05 / 05</span>
+        </div>
+        <h2 class="plan-title">老洋房清吧 + 珠江暖舱零点游船</h2>
+
+        <section class="module">
+          <div class="module-label">时间</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">18:15–19:45</span><span class="time-stage">晚餐</span></div>
+            <div class="time-cell"><span class="time-range">20:00–22:00</span><span class="time-stage">室内清吧</span></div>
+            <div class="time-cell"><span class="time-range">23:00–00:40</span><span class="time-stage">珠江零点游船</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击调起高德地图）</div>
+          <div class="route-box">
+            <div class="route-chain">
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.291090,23.127090&name=%E4%B8%9C%E5%B1%B1%E5%8F%A3%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">东山口安静餐厅</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.287820,23.124530&name=%E4%B8%80%E6%96%B9%E4%B8%9C%E5%B1%B1%E6%96%87%E5%88%9B%E5%9B%AD&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">一方东山老洋房清吧</span><span class="loc-badge">高德</span>
+              </a>
+              <span class="route-arrow">→</span>
+              <a class="loc-pill" href="https://uri.amap.com/marker?position=113.284000,23.116000&name=%E5%A4%A7%E6%B2%99%E5%A4%B4%E7%A0%81%E5%A4%B4&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+                <svg class="loc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.2s4.5-4.1 4.5-7.7a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.7 4.5 7.7Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>
+                <span class="loc-name">大沙头码头（珠江夜游）</span><span class="loc-badge">高德</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点说明</div>
+          <ol class="venue-notes">
+            <li class="venue-note">
+              <span class="venue-step">01</span>
+              <div class="venue-body">
+                <div class="venue-title">东山口安静餐厅（简·东山小厨 / 新河浦洋房小馆）</div>
+                <p class="venue-desc">提供广府家常粤菜或意式融合西餐，菜品以清蒸、焖煮、意面和甜品为主。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">02</span>
+              <div class="venue-body">
+                <div class="venue-title">一方东山老洋房清吧（Aisingioro Home）</div>
+                <p class="venue-desc">民国红砖洋房改造的茶酒咖啡空间，提供中式特调鸡尾酒、茶饮与咖啡，可在登船前室内落座聊天。</p>
+              </div>
+            </li>
+            <li class="venue-note">
+              <span class="venue-step">03</span>
+              <div class="venue-body">
+                <div class="venue-title">大沙头码头（珠江夜游零点航班）</div>
+                <p class="venue-desc">珠江主力游船码头，23:00 档跨年游船航程约 80–90 分钟，设空调室内观景舱与露天甲板，船上有驻唱或跨年互动，00:00 驶至广州塔附近江面停驻。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>最具广州城市特色的跨年仪式感，可在江心无遮挡远观广州塔，同时避开岸边人潮</li>
+              <li>全程以空调室内舱为主，兼顾保暖避雨；大沙头码头避开广州塔核心封控区</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>游船靠岸约 00:40，整体结束时间比前四套晚约 15–20 分钟</li>
+              <li>需提前约 45 分钟到码头安检候船，且船舱内有其他乘客，私密安静度低于独立清吧</li>
+              <li>跨年零点室内暖舱船票较抢手，若售罄需改为纯清吧跨年</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="colophon">
+      <span>GUANGZHOU · 2026.12.31</span>
+      <a class="back-top" href="#top">返回顶部 ↑</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const rail = document.getElementById('stickyRail');
+      const toc = document.getElementById('toc');
+      const plans = Array.from(document.querySelectorAll('.plan'));
+      const navLinks = Array.from(document.querySelectorAll('.sticky-rail-link'));
+
+      function updateRail() {
+        const tocBottom = toc.getBoundingClientRect().bottom;
+        rail.classList.toggle('is-visible', tocBottom < 12);
+
+        let currentId = plans[0].id;
+        for (const p of plans) {
+          if (p.getBoundingClientRect().top <= 120) {
+            currentId = p.id;
+          }
+        }
+        for (const link of navLinks) {
+          link.classList.toggle('is-active', link.dataset.target === currentId);
+        }
+      }
+
+      window.addEventListener('scroll', updateRail, { passive: true });
+      window.addEventListener('resize', updateRail, { passive: true });
+      updateRail();
+    })();
+  </script>
+</body>
+</html>
