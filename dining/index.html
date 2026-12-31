@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>2026 → 2027 岁末广州 · 晚餐备选</title>
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-card: #FAF8F3;
+      --paper-tint: #EFECE4;
+      --paper-desk: #EAE5DA;
+      --ink: #1A1917;
+      --ink-soft: #4A4742;
+      --graphite: #66625B;
+      --muted: #8E8980;
+      --accent: #9E4731;
+      --accent-soft: rgba(158, 71, 49, 0.07);
+      --accent-line: rgba(158, 71, 49, 0.36);
+      --rule: #DDD7CA;
+      --rule-strong: #C9C1B1;
+
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+      background-color: var(--paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.lightbox-open {
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    @media (min-width: 540px) {
+      html, body {
+        background-color: var(--paper-desk);
+      }
+      .edition {
+        margin: 28px auto 48px;
+        border: 1px solid var(--rule);
+        box-shadow: 0 1px 2px rgba(26, 25, 23, 0.04), 0 14px 36px rgba(26, 25, 23, 0.04);
+      }
+    }
+
+    .edition {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      padding: 0 22px 52px;
+    }
+
+    @media (max-width: 380px) {
+      .edition {
+        padding: 0 16px 46px;
+      }
+    }
+
+    /* Magazine Masthead */
+    .masthead {
+      padding-top: 20px;
+    }
+
+    .folio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--graphite);
+      text-transform: uppercase;
+    }
+
+    .folio-accent {
+      color: var(--accent);
+    }
+
+    .masthead-body {
+      padding: 26px 0 22px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.34;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .main-title .year-line {
+      display: block;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main-title .arrow {
+      color: var(--accent);
+      font-weight: 400;
+      margin: 0 3px;
+    }
+
+    .title-rule {
+      width: 30px;
+      height: 1.5px;
+      background-color: var(--accent);
+      margin: 15px 0 13px;
+    }
+
+    .meta-line {
+      font-size: 13px;
+      color: var(--graphite);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Forenote */
+    .forenote {
+      background-color: var(--paper-tint);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 15px 17px 16px;
+      margin-bottom: 20px;
+    }
+
+    .forenote-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--graphite);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .forenote-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--rule);
+    }
+
+    .forenote-text {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      text-align: justify;
+    }
+
+    /* Sticky One-Hand Switcher (8 buttons: 全部 + 01–07) */
+    .switcher-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      margin: 0 -22px 10px;
+      padding: 12px 22px 10px;
+      background-color: rgba(246, 243, 236, 0.95);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (max-width: 380px) {
+      .switcher-wrap {
+        margin: 0 -16px 10px;
+        padding: 10px 16px 9px;
+      }
+    }
+
+    .switcher-grid {
+      display: grid;
+      grid-template-columns: 1.45fr repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    @media (max-width: 380px) {
+      .switcher-grid {
+        gap: 4px;
+      }
+    }
+
+    .switch-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      min-height: 38px;
+      padding: 0 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .switch-btn--all {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .switch-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .switch-btn:active {
+      transform: scale(0.97);
+    }
+
+    .switch-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F5;
+      font-weight: 600;
+    }
+
+    .switcher-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--graphite);
+      letter-spacing: 0.04em;
+    }
+
+    .switcher-status > span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .switcher-status-code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Quick Index TOC (shown in '全部' mode) */
+    .toc {
+      margin: 14px 0 6px;
+    }
+
+    .toc.is-hidden {
+      display: none;
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 9px 0 8px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    .toc-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .toc-btn {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 2px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toc-btn:hover,
+    .toc-btn:active {
+      background-color: var(--paper-tint);
+    }
+
+    .toc-num {
+      font-family: var(--font-serif);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      align-self: start;
+      padding-top: 2px;
+    }
+
+    .toc-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      line-height: 1.38;
+    }
+
+    .toc-meta {
+      font-size: 11.5px;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-arrow {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Restaurant Editorial Spreads */
+    .plans {
+      margin-top: 4px;
+    }
+
+    .plan {
+      padding: 34px 0 32px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 86px;
+    }
+
+    .plan.is-hidden {
+      display: none;
+    }
+
+    .plan.is-solo {
+      padding-top: 22px;
+      border-bottom: none;
+    }
+
+    .plan:last-child {
+      border-bottom: none;
+      padding-bottom: 20px;
+    }
+
+    .plan-folio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .plan-index {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .plan-index-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--graphite);
+    }
+
+    .plan-index-num {
+      font-family: var(--font-serif);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .plan-folio-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .plan-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+    }
+
+    .rating-strip {
+      margin-top: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-score {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .rating-sep {
+      color: var(--rule-strong);
+    }
+
+    .rating-rank {
+      color: var(--ink-soft);
+      font-size: 11.5px;
+    }
+
+    /* Editorial Photo Galleries — Aspect-Ratio Adapted per Restaurant */
+    .gallery-section {
+      padding-top: 16px;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .gallery-hint {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 6px;
+    }
+
+    .gallery-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 5px;
+      border: 1px solid var(--rule);
+      background-color: var(--paper-tint);
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.32s ease;
+    }
+
+    .gallery-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .gallery-tag {
+      position: absolute;
+      left: 7px;
+      bottom: 7px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background-color: rgba(26, 25, 23, 0.64);
+      color: #FAF8F3;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      line-height: 1.45;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* Layout A: 1 Portrait Left + 2 Landscape Stacked Right (Rest 01, 05) */
+    .gallery--mixed {
+      grid-template-columns: 1fr 1.18fr;
+      grid-template-rows: 1fr 1fr;
+      aspect-ratio: 1.48 / 1;
+    }
+
+    .gallery--mixed .gallery-frame:first-child {
+      grid-row: 1 / span 2;
+    }
+
+    /* Layout B: 1 Wide Landscape Top + 2 Landscape Below (Rest 02) */
+    .gallery--landscape {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery--landscape .gallery-frame:first-child {
+      grid-column: 1 / span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery--landscape .gallery-frame:not(:first-child) {
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Layout C: 1 Panoramic 16:9 Top + 2 Wide Below (Rest 03 — 1.93:1 photos) */
+    .gallery--wide {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery--wide .gallery-frame:first-child {
+      grid-column: 1 / span 2;
+      aspect-ratio: 16 / 8.8;
+    }
+
+    .gallery--wide .gallery-frame:not(:first-child) {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Layout D: 1 Large Portrait Left + 2 Stacked Right (Rest 04, 06, 07) */
+    .gallery--portrait {
+      grid-template-columns: 1.22fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      aspect-ratio: 1.36 / 1;
+    }
+
+    .gallery--portrait .gallery-frame:first-child {
+      grid-row: 1 / span 2;
+    }
+
+    /* Module Shared */
+    .module {
+      padding-top: 19px;
+    }
+
+    .module-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--graphite);
+      margin-bottom: 10px;
+    }
+
+    /* Module 1: 3-Column Spec Ledger (matches main page time-grid) */
+    .time-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.05fr 1.18fr;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--paper-tint);
+    }
+
+    .time-cell {
+      padding: 10px 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .time-cell + .time-cell {
+      border-left: 1px solid var(--rule);
+    }
+
+    .time-range {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      color: var(--graphite);
+      letter-spacing: 0.06em;
+    }
+
+    .time-stage {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-stage--accent {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Module 2: 地点 (Tactile Amap Row) */
+    .loc-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 54px;
+      padding: 10px 12px;
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .loc-row:hover {
+      border-color: var(--accent);
+      background-color: #FCF9F4;
+    }
+
+    .loc-row:active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: scale(0.99);
+    }
+
+    .loc-row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .loc-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.42;
+      word-break: break-word;
+    }
+
+    .loc-sub {
+      font-size: 11.5px;
+      color: var(--graphite);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amap-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-line);
+      background-color: var(--paper);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .loc-row:hover .amap-cta,
+    .loc-row:active .amap-cta {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F5;
+    }
+
+    .amap-icon {
+      width: 12px;
+      height: 12px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Module 3: 餐厅说明 & 招牌菜参考 */
+    .venue-notes {
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .venue-note {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .venue-step {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .venue-body {
+      min-width: 0;
+    }
+
+    .venue-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
+
+    .venue-desc {
+      font-size: 13.5px;
+      line-height: 1.74;
+      color: var(--ink-soft);
+      text-align: justify;
+    }
+
+    /* Module 3b: 推荐菜品 TOP 5 Editorial Photo Grid (2 top + 3 bottom, or 2x2) */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .dish-grid--4 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .dish-card {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      grid-column: span 2;
+    }
+
+    .dish-grid:not(.dish-grid--4) .dish-card:nth-child(1),
+    .dish-grid:not(.dish-grid--4) .dish-card:nth-child(2) {
+      grid-column: span 3;
+    }
+
+    .dish-grid--4 .dish-card {
+      grid-column: span 1;
+    }
+
+    .dish-card:hover {
+      border-color: var(--accent);
+    }
+
+    .dish-card:active {
+      transform: scale(0.985);
+    }
+
+    .dish-card-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--paper-tint);
+      position: relative;
+    }
+
+    .dish-card-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.28s ease;
+    }
+
+    .dish-card:hover .dish-card-img img {
+      transform: scale(1.06);
+    }
+
+    .dish-card-name {
+      padding: 6px 7px 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink);
+      border-top: 1px solid var(--rule);
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .dish-grid:not(.dish-grid--4) .dish-card:nth-child(1) .dish-card-name,
+    .dish-grid:not(.dish-grid--4) .dish-card:nth-child(2) .dish-card-name,
+    .dish-grid--4 .dish-card-name {
+      font-size: 12.5px;
+      padding: 7px 9px 8px;
+    }
+
+    .dish-note {
+      margin-top: 9px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--graphite);
+    }
+
+    /* Module 4 & 5: 优点 / 缺点 */
+    .eval-pair {
+      margin-top: 20px;
+    }
+
+    .eval-band {
+      padding-top: 2px;
+    }
+
+    .eval-band + .eval-band {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .eval-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      margin-bottom: 9px;
+    }
+
+    .eval-heading::before {
+      content: "";
+      display: inline-block;
+      width: 14px;
+      height: 1.5px;
+    }
+
+    .eval-heading--pros {
+      color: var(--accent);
+    }
+
+    .eval-heading--pros::before {
+      background-color: var(--accent);
+    }
+
+    .eval-heading--cons {
+      color: var(--graphite);
+    }
+
+    .eval-heading--cons::before {
+      background-color: var(--muted);
+    }
+
+    .eval-list {
+      list-style: none;
+    }
+
+    .eval-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 1.76;
+    }
+
+    .eval-list li + li {
+      margin-top: 7px;
+    }
+
+    .eval-list--pros li {
+      color: var(--ink);
+    }
+
+    .eval-list--pros li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .eval-list--cons li {
+      color: var(--graphite);
+    }
+
+    .eval-list--cons li::before {
+      content: "−";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Solo Mode Bottom Pager */
+    .solo-pager {
+      display: none;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .solo-pager.is-visible {
+      display: grid;
+    }
+
+    .pager-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pager-btn:hover:not(:disabled),
+    .pager-btn:active:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .pager-all {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      font-size: 12px;
+      color: var(--graphite);
+      letter-spacing: 0.08em;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
+
+    .pager-all:hover {
+      color: var(--accent);
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .colophon-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-top {
+      color: var(--graphite);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+
+    .back-top:hover,
+    .back-top:active {
+      color: var(--accent);
+    }
+
+    /* Full-Screen Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(20, 19, 17, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 16px 76px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #EFECE4;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .lightbox-close {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(250, 248, 243, 0.12);
+      border: 1px solid rgba(250, 248, 243, 0.25);
+      color: #FAF8F3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: min(94vw, 820px);
+      max-height: calc(100vh - 144px);
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(to top, rgba(20, 19, 17, 0.92), rgba(20, 19, 17, 0));
+      color: #EFECE4;
+    }
+
+    .lightbox-caption {
+      font-size: 12.5px;
+      color: #EFECE4;
+      line-height: 1.45;
+      min-width: 0;
+      flex: 1;
+      text-align: center;
+    }
+
+    .lightbox-nav {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(250, 248, 243, 0.12);
+      border: 1px solid rgba(250, 248, 243, 0.22);
+      color: #FAF8F3;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lightbox-nav:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <main class="edition" id="top">
+    <header class="masthead">
+      <div class="folio-bar">
+        <span>GUANGZHOU · DINING GUIDE</span>
+        <span><span class="folio-accent">NO. 01–07</span> / 2026.12.31</span>
+      </div>
+
+      <div class="masthead-body">
+        <div class="kicker">12 月 31 日 · 广州晚餐备选</div>
+        <h1 class="main-title">
+          <span class="year-line">2026 <span class="arrow">→</span> 2027</span>
+          岁末广州 · 晚餐清册
+        </h1>
+        <div class="title-rule"></div>
+        <p class="meta-line">2026 年 12 月 31 日（周四） · 天河 / 珠江新城片区 7 家餐厅</p>
+      </div>
+
+      <section class="forenote" aria-label="背景提示">
+        <div class="forenote-label">背景提示</div>
+        <p class="forenote-text">12 月 31 日广州阴天间多云，有零星小雨、早晚有轻雾；白天最高气温约 22℃，新一股中等强度冷空气预计半夜前后抵穗，夜间气温明显下降、体感转冷。</p>
+      </section>
+    </header>
+
+    <!-- Sticky One-Hand Switcher -->
+    <nav class="switcher-wrap" id="switcher" aria-label="餐厅视图切换">
+      <div class="switcher-grid" role="tablist">
+        <button class="switch-btn switch-btn--all is-active" type="button" data-view="all" aria-selected="true">全部</button>
+        <button class="switch-btn" type="button" data-view="rest-01" aria-selected="false">01</button>
+        <button class="switch-btn" type="button" data-view="rest-02" aria-selected="false">02</button>
+        <button class="switch-btn" type="button" data-view="rest-03" aria-selected="false">03</button>
+        <button class="switch-btn" type="button" data-view="rest-04" aria-selected="false">04</button>
+        <button class="switch-btn" type="button" data-view="rest-05" aria-selected="false">05</button>
+        <button class="switch-btn" type="button" data-view="rest-06" aria-selected="false">06</button>
+        <button class="switch-btn" type="button" data-view="rest-07" aria-selected="false">07</button>
+      </div>
+      <div class="switcher-status">
+        <span id="statusLabel">全部 7 家总览</span>
+        <span class="switcher-status-code" id="statusCode">01 – 07</span>
+      </div>
+    </nav>
+
+    <!-- Editorial Index TOC (visible in '全部' view) -->
+    <section class="toc" id="toc" aria-label="七家餐厅目录">
+      <div class="toc-header">
+        <span class="toc-title">目录速览</span>
+        <span class="toc-sub">INDEX</span>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-01"><span class="toc-num">01</span><span class="toc-main"><span class="toc-name">明日家庭料理（珠江新城店）</span><span class="toc-meta">日本料理 · 4.8 分 · 潭村 / 平苑街</span></span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-02"><span class="toc-num">02</span><span class="toc-main"><span class="toc-name">SMILE SMEAL·嘻餐西餐（天娱广场店）</span><span class="toc-meta">西餐 · 4.6 分 · 岗顶 / 天娱广场</span></span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-03"><span class="toc-num">03</span><span class="toc-main"><span class="toc-name">莱赛瑞·融合泰料·揽云夜景餐厅</span><span class="toc-meta">融合泰料 · 4.4 分 · 岗顶 36 楼高空</span></span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-04"><span class="toc-num">04</span><span class="toc-main"><span class="toc-name">栀子花开·云贵川 bistro（天河领展店）</span><span class="toc-meta">云贵川 Bistro · 4.6 分 · 马场路领展</span></span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-05"><span class="toc-num">05</span><span class="toc-main"><span class="toc-name">野茶花·云贵川 bistro（高德置地店）</span><span class="toc-meta">云贵川创意菜 · 4.4 分 · 珠江新城</span></span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-06"><span class="toc-num">06</span><span class="toc-main"><span class="toc-name">泰美丽·泰式花园餐厅（石牌桥店）</span><span class="toc-meta">泰国菜 · 4.6 分 · 天河南二路</span></span><span class="toc-arrow">→</span></button></li>
+        <li class="toc-item"><button class="toc-btn" type="button" data-jump="rest-07"><span class="toc-num">07</span><span class="toc-main"><span class="toc-name">Al Barari·沙漠秘境（广州猎德店）</span><span class="toc-meta">地中海西域融合 · 4.8 分 · 兴盛路</span></span><span class="toc-arrow">→</span></button></li>
+      </ul>
+    </section>
+
+    <div class="plans" id="plansContainer">
+
+      <!-- 餐厅 01 -->
+      <article class="plan" id="rest-01" data-title="明日家庭料理（珠江新城店）" data-num="01">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">01</span></div>
+          <span class="plan-folio-count">01 / 07</span>
+        </div>
+        <h2 class="plan-title">明日家庭料理（珠江新城店）</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.8 分</span>
+          <span>2835 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.8 · 环境 4.8 · 服务 4.8</span>
+          <span class="rating-rank">兴盛路/跑马场日式料理好评榜第 2 名</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--mixed">
+            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-1.jpg" data-lb-cap="明日家庭料理 · 临街木质吧台与窗边双人桌">
+              <img src="photos/r1-1.jpg" alt="明日家庭料理临街木质吧台与窗边双人桌" loading="eager">
+              <span class="gallery-tag">窗边双人位</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-2.jpg" data-lb-cap="明日家庭料理 · 暖木色极简室内餐桌">
+              <img src="photos/r1-2.jpg" alt="明日家庭料理暖木色极简室内餐桌" loading="eager">
+              <span class="gallery-tag">室内原木区</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-3.jpg" data-lb-cap="明日家庭料理 · 白色波纹极简门头（平苑街 103 号）">
+              <img src="photos/r1-3.jpg" alt="明日家庭料理白色波纹门头" loading="eager">
+              <span class="gallery-tag">街角门头</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">日本料理</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">社区独立小馆</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">11:00–14:00<br>17:00–21:00</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.340410,23.120070&name=%E6%98%8E%E6%97%A5%E5%AE%B6%E5%BA%AD%E6%96%99%E7%90%86%28%E7%8F%A0%E6%B1%9F%E6%96%B0%E5%9F%8E%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区平苑街 1 号 103 铺</span>
+                <span class="loc-sub">距地铁 5 号线潭村站 B 口步行 280m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于潭村社区内的独立日式小馆（大众点评收录 9 年，不可吸烟、室内可携宠），白色波纹门头搭配原木桌椅与临街双人窗位，整体安静居家。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid">
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-1.jpg" data-lb-cap="明日家庭料理 · TOP 1 滑蛋蟹棒炒时蔬">
+              <span class="dish-card-img"><img src="dishes/r1-1.jpg" alt="滑蛋蟹棒炒时蔬" loading="eager"></span>
+              <span class="dish-card-name">滑蛋蟹棒炒时蔬</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-2.jpg" data-lb-cap="明日家庭料理 · TOP 2 九宫格寿司">
+              <span class="dish-card-img"><img src="dishes/r1-2.jpg" alt="九宫格寿司" loading="eager"></span>
+              <span class="dish-card-name">九宫格寿司</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-3.jpg" data-lb-cap="明日家庭料理 · TOP 3 照烧汁鸡扒饭">
+              <span class="dish-card-img"><img src="dishes/r1-3.jpg" alt="照烧汁鸡扒饭" loading="eager"></span>
+              <span class="dish-card-name">照烧汁鸡扒饭</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-4.jpg" data-lb-cap="明日家庭料理 · TOP 4 波子寿司">
+              <span class="dish-card-img"><img src="dishes/r1-4.jpg" alt="波子寿司" loading="eager"></span>
+              <span class="dish-card-name">波子寿司</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-5.jpg" data-lb-cap="明日家庭料理 · TOP 5 蜜渍小番茄">
+              <span class="dish-card-img"><img src="dishes/r1-5.jpg" alt="蜜渍小番茄" loading="eager"></span>
+              <span class="dish-card-name">蜜渍小番茄</span>
+            </button>
+          </div>
+          <p class="dish-note">以清淡和风定食、寿司及家常小食为主。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>独立社区门面避开商场嘈杂，评分与口碑稳定（4.8 分）</li>
+              <li>菜品清淡不油不辣，和风定食与寿司选择丰富</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>晚市 21:00 结束营业，晚餐入座时间不宜过晚</li>
+              <li>门店体量较小，饭点热门时段可能需现场等位</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 餐厅 02 -->
+      <article class="plan" id="rest-02" data-title="SMILE SMEAL·嘻餐西餐（天娱广场店）" data-num="02">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">02</span></div>
+          <span class="plan-folio-count">02 / 07</span>
+        </div>
+        <h2 class="plan-title">SMILE SMEAL·嘻餐西餐（天娱广场店）</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.6 分</span>
+          <span>1115 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.4 · 环境 4.7 · 服务 4.7</span>
+          <span class="rating-rank">岗顶/龙口西餐好评榜第 1 名</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--landscape">
+            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-1.jpg" data-lb-cap="SMILE SMEAL · 原木双人桌与暖光开放吧台">
+              <img src="photos/r2-1.jpg" alt="SMILE SMEAL原木双人桌与暖光开放吧台" loading="lazy">
+              <span class="gallery-tag">原木餐桌区</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-2.jpg" data-lb-cap="SMILE SMEAL · 木质隔断半私密卡座">
+              <img src="photos/r2-2.jpg" alt="SMILE SMEAL木质隔断半私密卡座" loading="lazy">
+              <span class="gallery-tag">半隔断卡座</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-3.jpg" data-lb-cap="SMILE SMEAL · 门店外观与菜单灯箱">
+              <img src="photos/r2-3.jpg" alt="SMILE SMEAL门店外观" loading="lazy">
+              <span class="gallery-tag">门店入口</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">西餐</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">半隔断卡座</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">10:30–21:30</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.334650,23.138360&name=SMILE%20SMEAL%C2%B7%E5%98%BB%E9%A4%90%E8%A5%BF%E9%A4%90%28%E5%A4%A9%E5%A8%B1%E5%B9%BF%E5%9C%BA%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区石牌街道天娱广场 3 楼 301 房</span>
+                <span class="loc-sub">距地铁 3 号线岗顶站 A 口步行 40m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于岗顶站上盖商场 3 楼（不可吸烟、有停车场），室内以原木色双人桌、暖光吊灯为主，设木质格栅半隔断卡座区。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid">
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-1.jpg" data-lb-cap="SMILE SMEAL · TOP 1 岩烤芝士雪花牛排">
+              <span class="dish-card-img"><img src="dishes/r2-1.jpg" alt="岩烤芝士雪花牛排" loading="lazy"></span>
+              <span class="dish-card-name">岩烤芝士雪花牛排</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-2.jpg" data-lb-cap="SMILE SMEAL · TOP 2 岩烤特选雪花牛排">
+              <span class="dish-card-img"><img src="dishes/r2-2.jpg" alt="岩烤特选雪花牛排" loading="lazy"></span>
+              <span class="dish-card-name">岩烤特选雪花牛排</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-3.jpg" data-lb-cap="SMILE SMEAL · TOP 3 岩烤鲜花椒麻辣雪花牛排">
+              <span class="dish-card-img"><img src="dishes/r2-3.jpg" alt="岩烤鲜花椒麻辣雪花牛排" loading="lazy"></span>
+              <span class="dish-card-name">鲜花椒麻辣牛排</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-4.jpg" data-lb-cap="SMILE SMEAL · TOP 4 吞拿鱼缤纷鲜蔬沙拉">
+              <span class="dish-card-img"><img src="dishes/r2-4.jpg" alt="吞拿鱼缤纷鲜蔬沙拉" loading="lazy"></span>
+              <span class="dish-card-name">吞拿鱼鲜蔬沙拉</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-5.jpg" data-lb-cap="SMILE SMEAL · TOP 5 蟹脚棒">
+              <span class="dish-card-img"><img src="dishes/r2-5.jpg" alt="蟹脚棒" loading="lazy"></span>
+              <span class="dish-card-name">蟹脚棒</span>
+            </button>
+          </div>
+          <p class="dish-note">主打岩烤雪花牛排、意面及鲜蔬沙拉。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>地铁 3 号线岗顶站 A 口步行 40 米直达，进出方便</li>
+              <li>设有木质半隔断卡座，清爽沙拉与非辣岩烤牛排可选</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>位于天娱广场商场内，跨年夜饭点周边人流较多</li>
+              <li>偏向日常简餐西餐定位，菜品精致度与节庆仪式感相对常规</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 餐厅 03 -->
+      <article class="plan" id="rest-03" data-title="莱赛瑞·融合泰料·揽云夜景餐厅" data-num="03">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">03</span></div>
+          <span class="plan-folio-count">03 / 07</span>
+        </div>
+        <h2 class="plan-title">莱赛瑞·融合泰料·揽云夜景餐厅</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.4 分</span>
+          <span>333 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.3 · 环境 4.7 · 服务 4.6</span>
+          <span class="rating-rank">岗顶/龙口 · 36 楼高空景观</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--wide">
+            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-1.jpg" data-lb-cap="莱赛瑞 · 36 层挑高落地窗城市夜景">
+              <img src="photos/r3-1.jpg" alt="莱赛瑞36层落地窗夜景" loading="lazy">
+              <span class="gallery-tag">36F 高空夜景</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-2.jpg" data-lb-cap="莱赛瑞 · 餐厅挑高大厅与卡座全景">
+              <img src="photos/r3-2.jpg" alt="莱赛瑞用餐大厅" loading="lazy">
+              <span class="gallery-tag">挑高大厅</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-3.jpg" data-lb-cap="莱赛瑞 · 樱花树装饰与中式灯笼吊灯">
+              <img src="photos/r3-3.jpg" alt="莱赛瑞樱花树与灯笼装饰" loading="lazy">
+              <span class="gallery-tag">内景布景</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">融合泰料</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">36F 高空落地窗</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">17:30–21:30</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.334600,23.138250&name=%E8%8E%B1%E8%B5%9B%E7%91%9E%C2%B7%E8%9E%8D%E5%90%88%E6%B3%B0%E6%96%99%C2%B7%E6%8F%BD%E4%BA%91%E5%A4%9C%E6%99%AF%E9%A4%90%E5%8E%85&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区天河路 623 号喆啡锐品酒店 36 楼</span>
+                <span class="loc-sub">距地铁 3 号线岗顶站步行 120m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于酒店 36 层高空（有包间、免费停车），挑高空间配大面落地窗，可远眺天河夜间街景，大厅以暖光灯笼与樱花树布景。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid dish-grid--4">
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-1.jpg" data-lb-cap="莱赛瑞 · TOP 1 青柠冬阴功海鲜汤">
+              <span class="dish-card-img"><img src="dishes/r3-1.jpg" alt="青柠冬阴功海鲜汤" loading="lazy"></span>
+              <span class="dish-card-name">青柠冬阴功海鲜汤</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-2.jpg" data-lb-cap="莱赛瑞 · TOP 2 椰香脆脆咖喱皇大虾">
+              <span class="dish-card-img"><img src="dishes/r3-2.jpg" alt="椰香脆脆咖喱皇大虾" loading="lazy"></span>
+              <span class="dish-card-name">椰香脆脆咖喱皇大虾</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-3.jpg" data-lb-cap="莱赛瑞 · TOP 3 满口留香斑斓叶黄油多士">
+              <span class="dish-card-img"><img src="dishes/r3-3.jpg" alt="满口留香斑斓叶黄油多士" loading="lazy"></span>
+              <span class="dish-card-name">斑斓叶黄油多士</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-4.jpg" data-lb-cap="莱赛瑞 · TOP 4 马拉盏炒空心菜">
+              <span class="dish-card-img"><img src="dishes/r3-4.jpg" alt="马拉盏炒空心菜" loading="lazy"></span>
+              <span class="dish-card-name">马拉盏炒空心菜</span>
+            </button>
+          </div>
+          <p class="dish-note">TOP 5 另含「招牌熊猫米炒饭」，整体以融合泰式咖喱、汤品、炒饭与甜品为主。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>36 楼挑高落地窗夜景视野开阔，晚餐景观辨识度强</li>
+              <li>距地铁 3 号线岗顶站步行约 120 米，交通直达便利</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>点评综合 4.4 分、口味 4.3 分，优势偏重高空环境而非菜品水准</li>
+              <li>仅开晚市（17:30–21:30），窗边观景位紧俏；部分泰料偏酸辣，点单需筛选椰香咖喱与炒饭等不辣菜式</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 餐厅 04 -->
+      <article class="plan" id="rest-04" data-title="栀子花开·云贵川 bistro（天河领展店）" data-num="04">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">04</span></div>
+          <span class="plan-folio-count">04 / 07</span>
+        </div>
+        <h2 class="plan-title">栀子花开·云贵川 bistro（天河领展店）</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.6 分</span>
+          <span>719 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.5 · 环境 4.7 · 服务 4.7</span>
+          <span class="rating-rank">兴盛路/跑马场美食销量榜第 4 名</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--portrait">
+            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-1.jpg" data-lb-cap="栀子花开 · 白色花艺云雾吊顶与弧形卡座">
+              <img src="photos/r4-1.jpg" alt="栀子花开白色花艺云雾吊顶与弧形卡座" loading="lazy">
+              <span class="gallery-tag">花艺云雾厅</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-2.jpg" data-lb-cap="栀子花开 · 室内木梁与暖光卡座视角">
+              <img src="photos/r4-2.jpg" alt="栀子花开室内卡座" loading="lazy">
+              <span class="gallery-tag">暖光卡座</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-3.jpg" data-lb-cap="栀子花开 · 绿植暖灯入口门头">
+              <img src="photos/r4-3.jpg" alt="栀子花开门头外观" loading="lazy">
+              <span class="gallery-tag">绿植门头</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">云贵川 Bistro</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">花艺云雾卡座</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">11:00–21:30</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.338760,23.126060&name=%E6%A0%80%E5%AD%90%E8%8A%B1%E5%BC%80%C2%B7%E4%BA%91%E8%B4%B5%E5%B7%9Dbistro%28%E5%A4%A9%E6%B2%B3%E9%A2%86%E5%B1%95%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区马场路 36 号天河领展广场 6 楼</span>
+                <span class="loc-sub">原太阳新天地，距周边地铁站步行约 650m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于天河领展广场 6 楼（不可吸烟、免费停车），入口绿植环绕，室内以大型白色花艺云雾吊顶、原木梁柱及半弧形卡座为主。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid">
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-1.jpg" data-lb-cap="栀子花开 · TOP 1 椒香野菌鱼">
+              <span class="dish-card-img"><img src="dishes/r4-1.jpg" alt="椒香野菌鱼" loading="lazy"></span>
+              <span class="dish-card-name">椒香野菌鱼</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-2.jpg" data-lb-cap="栀子花开 · TOP 2 毛辣果炒空心菜">
+              <span class="dish-card-img"><img src="dishes/r4-2.jpg" alt="毛辣果炒空心菜" loading="lazy"></span>
+              <span class="dish-card-name">毛辣果炒空心菜</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-3.jpg" data-lb-cap="栀子花开 · TOP 3 贵州烤鸡">
+              <span class="dish-card-img"><img src="dishes/r4-3.jpg" alt="贵州烤鸡" loading="lazy"></span>
+              <span class="dish-card-name">贵州烤鸡</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-4.jpg" data-lb-cap="栀子花开 · TOP 4 金沙肉松罗氏虾">
+              <span class="dish-card-img"><img src="dishes/r4-4.jpg" alt="金沙肉松罗氏虾" loading="lazy"></span>
+              <span class="dish-card-name">金沙肉松罗氏虾</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-5.jpg" data-lb-cap="栀子花开 · TOP 5 紫苏凉拌荷包蛋">
+              <span class="dish-card-img"><img src="dishes/r4-5.jpg" alt="紫苏凉拌荷包蛋" loading="lazy"></span>
+              <span class="dish-card-name">紫苏凉拌荷包蛋</span>
+            </button>
+          </div>
+          <p class="dish-note">主打云贵川山野创意菜与小酒馆菜式。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>花艺云雾吊顶与暖灯空间质感突出，环境与服务评分均为 4.7</li>
+              <li>位于天河领展广场内，若衔接同商场跨年档影院可楼内直达，无需室外吹风</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>云贵川菜系整体偏香辣酸鲜，若不吃太辣需留意挑选烤鸡、菌汤或金沙虾等温和菜式</li>
+              <li>商场热门门店，跨年夜饭点可能出现排队等位</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 餐厅 05 -->
+      <article class="plan" id="rest-05" data-title="野茶花·云贵川 bistro（高德置地店）" data-num="05">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">05</span></div>
+          <span class="plan-folio-count">05 / 07</span>
+        </div>
+        <h2 class="plan-title">野茶花·云贵川 bistro（高德置地店）</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.4 分</span>
+          <span>3275 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.3 · 环境 4.7 · 服务 4.6</span>
+          <span class="rating-rank">天河区创意菜回头客榜第 1 名</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--mixed">
+            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-1.jpg" data-lb-cap="野茶花 · 矮石墙半隔断原木桌与绿植">
+              <img src="photos/r5-1.jpg" alt="野茶花矮石墙半隔断原木桌" loading="lazy">
+              <span class="gallery-tag">石墙半隔断</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-2.jpg" data-lb-cap="野茶花 · 织布方灯笼与深木卡座区">
+              <img src="photos/r5-2.jpg" alt="野茶花织布灯笼与深木卡座" loading="lazy">
+              <span class="gallery-tag">深木卡座区</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-3.jpg" data-lb-cap="野茶花 · 立体红茶花艺术墙门头">
+              <img src="photos/r5-3.jpg" alt="野茶花红茶花艺术墙门头" loading="lazy">
+              <span class="gallery-tag">茶花艺术门头</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">云贵川创意菜</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">石墙半隔断座</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">11:00–14:30<br>17:00–21:30</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.316870,23.122830&name=%E9%87%8E%E8%8C%B6%E8%8A%B1%C2%B7%E4%BA%91%E8%B4%B5%E5%B7%9Dbistro%28%E9%AB%98%E5%BE%B7%E7%BD%AE%E5%9C%B0%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区花城大道 85 号高德置地春广场二楼</span>
+                <span class="loc-sub">距地铁 3 / 5 号线珠江新城站 D 口步行 20m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于高德置地春广场 2 楼（有停车场），门头为立体红茶花艺术墙，室内以深木卡座、织布方灯笼与矮石墙半隔断划分桌位。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid">
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-1.jpg" data-lb-cap="野茶花 · TOP 1 铜锅油焖鸡">
+              <span class="dish-card-img"><img src="dishes/r5-1.jpg" alt="铜锅油焖鸡" loading="lazy"></span>
+              <span class="dish-card-name">铜锅油焖鸡</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-2.jpg" data-lb-cap="野茶花 · TOP 2 洱海手撕海鲈鱼">
+              <span class="dish-card-img"><img src="dishes/r5-2.jpg" alt="洱海手撕海鲈鱼" loading="lazy"></span>
+              <span class="dish-card-name">洱海手撕海鲈鱼</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-3.jpg" data-lb-cap="野茶花 · TOP 3 毛辣果酸汤鱼">
+              <span class="dish-card-img"><img src="dishes/r5-3.jpg" alt="毛辣果酸汤鱼" loading="lazy"></span>
+              <span class="dish-card-name">毛辣果酸汤鱼</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-4.jpg" data-lb-cap="野茶花 · TOP 4 奶油菌子烧明虾">
+              <span class="dish-card-img"><img src="dishes/r5-4.jpg" alt="奶油菌子烧明虾" loading="lazy"></span>
+              <span class="dish-card-name">奶油菌子烧明虾</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-5.jpg" data-lb-cap="野茶花 · TOP 5 烧椒酱佐包浆豆腐">
+              <span class="dish-card-img"><img src="dishes/r5-5.jpg" alt="烧椒酱佐包浆豆腐" loading="lazy"></span>
+              <span class="dish-card-name">烧椒酱包浆豆腐</span>
+            </button>
+          </div>
+          <p class="dish-note">含部分奶香菌菇类不辣菜式及经典云贵酸辣菜。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>地铁 3 / 5 号线珠江新城站 D 口步行 20 米即达，评价样本大（3275 条）</li>
+              <li>矮石墙半隔断与暖灯卡座层次分明，有奶油菌子烧明虾等不辣选项</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>地处花城大道珠江新城核心区，跨年夜周边人流密集且可能有交通管控</li>
+              <li>整体菜系偏油润酸辣，点评口味 4.3 分相对一般</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 餐厅 06 -->
+      <article class="plan" id="rest-06" data-title="泰美丽·泰式花园餐厅（石牌桥店）" data-num="06">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">06</span></div>
+          <span class="plan-folio-count">06 / 07</span>
+        </div>
+        <h2 class="plan-title">泰美丽·泰式花园餐厅（石牌桥店）</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.6 分</span>
+          <span>1947 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.6 · 环境 4.7 · 服务 4.7</span>
+          <span class="rating-rank">天河区泰国菜好评榜第 4 名</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--portrait">
+            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-1.jpg" data-lb-cap="泰美丽 · 藤编吊灯与暖黄木桌花园卡座">
+              <img src="photos/r6-1.jpg" alt="泰美丽藤编吊灯与花园卡座" loading="lazy">
+              <span class="gallery-tag">花园卡座</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-2.jpg" data-lb-cap="泰美丽 · 绿色拱窗与白绿编织椅靠窗位">
+              <img src="photos/r6-2.jpg" alt="泰美丽绿色拱窗靠窗位" loading="lazy">
+              <span class="gallery-tag">拱窗桌位</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-3.jpg" data-lb-cap="泰美丽 · 绿植招牌入口门面">
+              <img src="photos/r6-3.jpg" alt="泰美丽绿植入口门面" loading="lazy">
+              <span class="gallery-tag">入口门面</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">泰国菜</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">花园卡座 · 可预订</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">11:00–22:30</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.327100,23.134170&name=%E6%B3%B0%E7%BE%8E%E4%B8%BD%C2%B7%E6%B3%B0%E5%BC%8F%E8%8A%B1%E5%9B%AD%E9%A4%90%E5%8E%85%28%E7%9F%B3%E7%89%8C%E6%A1%A5%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区天河南二路宏发大厦 2 楼</span>
+                <span class="loc-sub">距地铁 3 号线石牌桥站步行 370m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于天河南二路宏发大厦 2 楼（有包间、有停车场、可电话预订），室内以热带绿植、藤编吊灯、绿色拱窗与编织餐椅布置。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid">
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-1.jpg" data-lb-cap="泰美丽 · TOP 1 泰式炭烧猪颈肉">
+              <span class="dish-card-img"><img src="dishes/r6-1.jpg" alt="泰式炭烧猪颈肉" loading="lazy"></span>
+              <span class="dish-card-name">泰式炭烧猪颈肉</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-2.jpg" data-lb-cap="泰美丽 · TOP 2 冬阴功海鲜汤">
+              <span class="dish-card-img"><img src="dishes/r6-2.jpg" alt="冬阴功海鲜汤" loading="lazy"></span>
+              <span class="dish-card-name">冬阴功海鲜汤</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-3.jpg" data-lb-cap="泰美丽 · TOP 3 泰国飞天酱炒空心菜">
+              <span class="dish-card-img"><img src="dishes/r6-3.jpg" alt="泰国飞天酱炒空心菜" loading="lazy"></span>
+              <span class="dish-card-name">飞天酱炒空心菜</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-4.jpg" data-lb-cap="泰美丽 · TOP 4 建兴古法咖喱罗氏虾">
+              <span class="dish-card-img"><img src="dishes/r6-4.jpg" alt="建兴古法咖喱罗氏虾" loading="lazy"></span>
+              <span class="dish-card-name">古法咖喱罗氏虾</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-5.jpg" data-lb-cap="泰美丽 · TOP 5 酥掉渣酥皮咖喱牛腩">
+              <span class="dish-card-img"><img src="dishes/r6-5.jpg" alt="酥掉渣酥皮咖喱牛腩" loading="lazy"></span>
+              <span class="dish-card-name">酥皮咖喱牛腩</span>
+            </button>
+          </div>
+          <p class="dish-note">黄咖喱、炭烧猪颈肉与酥皮牛腩口味相对温和。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>口味 4.6 / 环境 4.7 / 服务 4.7 三项均衡，支持提前电话预订且营业至 22:30</li>
+              <li>位置衔接正佳大剧院与六运片区顺路，炭烧猪颈肉与古法咖喱辣度可控</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>晚市客流较旺，满座时段散台区背景人声相对明显</li>
+              <li>冬阴功汤及部分小炒带酸辣，点单时需备注微辣或不辣</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 餐厅 07 -->
+      <article class="plan" id="rest-07" data-title="Al Barari·沙漠秘境（广州猎德店）" data-num="07">
+        <div class="plan-folio">
+          <div class="plan-index"><span class="plan-index-label">餐厅</span><span class="plan-index-num">07</span></div>
+          <span class="plan-folio-count">07 / 07</span>
+        </div>
+        <h2 class="plan-title">Al Barari·沙漠秘境·地中海西域融合餐厅（广州猎德店）</h2>
+        <div class="rating-strip">
+          <span class="rating-score">4.8 分</span>
+          <span>445 条</span>
+          <span class="rating-sep">/</span>
+          <span>口味 4.8 · 环境 4.9 · 服务 4.8</span>
+          <span class="rating-rank">天河区特色菜环境榜第 4 名</span>
+        </div>
+
+        <section class="gallery-section" aria-label="环境实景图">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">环境实景</span>
+            <span class="gallery-hint">点击图片可放大浏览</span>
+          </div>
+          <div class="gallery gallery--portrait">
+            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-1.jpg" data-lb-cap="Al Barari · 洞穴纱幔顶棚与米白拱形壁灯沙发区">
+              <img src="photos/r7-1.jpg" alt="Al Barari洞穴纱幔与壁灯沙发区" loading="lazy">
+              <span class="gallery-tag">洞穴沙发区</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-2.jpg" data-lb-cap="Al Barari · 橄榄树绿植与原木双人桌椅">
+              <img src="photos/r7-2.jpg" alt="Al Barari橄榄树与原木双人桌" loading="lazy">
+              <span class="gallery-tag">双人餐桌区</span>
+            </button>
+            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-3.jpg" data-lb-cap="Al Barari · 夜间暖光奶油色拱门入口">
+              <img src="photos/r7-3.jpg" alt="Al Barari夜间拱门入口" loading="lazy">
+              <span class="gallery-tag">拱门入口</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">基础信息</div>
+          <div class="time-grid">
+            <div class="time-cell"><span class="time-range">菜系</span><span class="time-stage">地中海西域</span></div>
+            <div class="time-cell"><span class="time-range">空间特点</span><span class="time-stage">洞穴拱门 · 可预订</span></div>
+            <div class="time-cell"><span class="time-range">营业时间</span><span class="time-stage">11:30–次日 02:00</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">地点（点击打开高德地图）</div>
+          <div class="loc-stack">
+            <a class="loc-row" href="https://uri.amap.com/marker?position=113.326800,23.124200&name=Al%20Barari%C2%B7%E6%B2%99%E6%BC%A0%E7%A7%98%E5%A2%83%28%E5%B9%BF%E5%B7%9E%E7%8C%8E%E5%BE%B7%E5%BA%97%29&coordinate=wgs84&callnative=1&src=nye2026" target="_blank" rel="noopener">
+              <span class="loc-row-left">
+                <span class="loc-name">天河区兴盛路 8 号首层 113–115 号铺</span>
+                <span class="loc-sub">距地铁 5 号线猎德站 D 口步行 420m</span>
+              </span>
+              <span class="amap-cta"><svg class="amap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor" stroke="none"/></svg>打开高德 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-label">空间与设施</div>
+          <p class="venue-desc">位于兴盛路首层（有包间、有停车场、可电话预订，二楼设会员与 VIP 区），室内以奶油色洞穴拱门、垂坠纱幔、壁灯卡座及橄榄树绿植打造异域空间。</p>
+        </section>
+
+        <section class="module">
+          <div class="gallery-header">
+            <span class="module-label" style="margin-bottom:0">推荐菜品 TOP 5</span>
+            <span class="gallery-hint">点击菜品图可放大</span>
+          </div>
+          <div class="dish-grid">
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-1.jpg" data-lb-cap="Al Barari · TOP 1 秘境羊排">
+              <span class="dish-card-img"><img src="dishes/r7-1.jpg" alt="秘境羊排" loading="lazy"></span>
+              <span class="dish-card-name">秘境羊排</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-2.jpg" data-lb-cap="Al Barari · TOP 2 开心果水果披萨">
+              <span class="dish-card-img"><img src="dishes/r7-2.jpg" alt="开心果水果披萨" loading="lazy"></span>
+              <span class="dish-card-name">开心果水果披萨</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-3.jpg" data-lb-cap="Al Barari · TOP 3 炭烤鸽子 Roast Pigeon">
+              <span class="dish-card-img"><img src="dishes/r7-3.jpg" alt="炭烤鸽子" loading="lazy"></span>
+              <span class="dish-card-name">炭烤鸽子</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-4.jpg" data-lb-cap="Al Barari · TOP 4 沙子慢烤肉饼">
+              <span class="dish-card-img"><img src="dishes/r7-4.jpg" alt="沙子慢烤肉饼" loading="lazy"></span>
+              <span class="dish-card-name">沙子慢烤肉饼</span>
+            </button>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-5.jpg" data-lb-cap="Al Barari · TOP 5 沙漠秘境冰淇淋">
+              <span class="dish-card-img"><img src="dishes/r7-5.jpg" alt="沙漠秘境冰淇淋" loading="lazy"></span>
+              <span class="dish-card-name">沙漠秘境冰淇淋</span>
+            </button>
+          </div>
+          <p class="dish-note">以地中海与西域香料烤肉、手工披萨及甜品为主，整体不辣。</p>
+        </section>
+
+        <div class="eval-pair">
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--pros">优点</div>
+            <ul class="eval-list eval-list--pros">
+              <li>7 家中环境（4.9 分）与综合评分（4.8 分）最高，支持电话预订，洞穴拱门与暖光空间辨识度强</li>
+              <li>营业至次日 02:00，无早早清场压力，菜品以烤肉、披萨与甜品为主不辣</li>
+            </ul>
+          </section>
+          <section class="eval-band">
+            <div class="eval-heading eval-heading--cons">缺点</div>
+            <ul class="eval-list eval-list--cons">
+              <li>跨年夜热门沙发卡座较紧俏，需提前电话确认留位</li>
+              <li>地处兴盛路猎德片区，跨年夜周边夜间车流与打车等候时间相对较长</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Bottom Pager for Single-Restaurant Mode -->
+    <div class="solo-pager" id="soloPager">
+      <button class="pager-btn" type="button" id="prevBtn">← 上一家</button>
+      <button class="pager-all" type="button" id="backAllBtn">查看全部</button>
+      <button class="pager-btn" type="button" id="nextBtn">下一家 →</button>
+    </div>
+
+    <footer class="colophon">
+      <span>GUANGZHOU · 2026.12.31</span>
+      <span class="colophon-links">
+        <a class="back-top" href="../index.html">← 跨年主方案</a>
+        <a class="back-top" href="#top">返回顶部 ↑</a>
+      </span>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <div class="lightbox-top">
+      <span id="lbCounter">1 / 3</span>
+      <button class="lightbox-close" type="button" id="lbClose" aria-label="关闭预览">×</button>
+    </div>
+    <div class="lightbox-stage" id="lbStage">
+      <img class="lightbox-img" id="lbImg" src="" alt="">
+    </div>
+    <div class="lightbox-bar">
+      <button class="lightbox-nav" type="button" id="lbPrev">← 上一张</button>
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <button class="lightbox-nav" type="button" id="lbNext">下一张 →</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const switchBtns = Array.from(document.querySelectorAll('.switch-btn'));
+      const toc = document.getElementById('toc');
+      const tocBtns = Array.from(document.querySelectorAll('.toc-btn'));
+      const plans = Array.from(document.querySelectorAll('.plan'));
+      const statusLabel = document.getElementById('statusLabel');
+      const statusCode = document.getElementById('statusCode');
+      const switcher = document.getElementById('switcher');
+      const soloPager = document.getElementById('soloPager');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const backAllBtn = document.getElementById('backAllBtn');
+      const plansContainer = document.getElementById('plansContainer');
+
+      const planIds = plans.map(p => p.id);
+      let currentView = 'all';
+
+      function setView(view, shouldScroll) {
+        currentView = view;
+        switchBtns.forEach(btn => {
+          const active = btn.dataset.view === view;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (view === 'all') {
+          toc.classList.remove('is-hidden');
+          soloPager.classList.remove('is-visible');
+          plans.forEach(p => {
+            p.classList.remove('is-hidden', 'is-solo');
+          });
+          statusLabel.textContent = '全部 7 家总览';
+          statusCode.textContent = '01 – 07';
+        } else {
+          toc.classList.add('is-hidden');
+          soloPager.classList.add('is-visible');
+          const idx = planIds.indexOf(view);
+          plans.forEach(p => {
+            const match = p.id === view;
+            p.classList.toggle('is-hidden', !match);
+            p.classList.toggle('is-solo', match);
+          });
+          const activePlan = plans[idx];
+          statusLabel.textContent = '餐厅 ' + activePlan.dataset.num + ' · ' + activePlan.dataset.title;
+          statusCode.textContent = activePlan.dataset.num + ' / 07';
+          prevBtn.disabled = idx <= 0;
+          nextBtn.disabled = idx >= plans.length - 1;
+        }
+
+        if (shouldScroll) {
+          const y = switcher.getBoundingClientRect().top + window.scrollY - 6;
+          if (window.scrollY > y || view !== 'all') {
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }
+        }
+      }
+
+      switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.view, true));
+      });
+
+      tocBtns.forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.jump, true));
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const idx = planIds.indexOf(currentView);
+        if (idx > 0) setView(planIds[idx - 1], true);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const idx = planIds.indexOf(currentView);
+        if (idx >= 0 && idx < planIds.length - 1) setView(planIds[idx + 1], true);
+      });
+
+      backAllBtn.addEventListener('click', () => setView('all', true));
+
+      // Gentle horizontal swipe in solo restaurant mode
+      let startX = 0, startY = 0;
+      plansContainer.addEventListener('touchstart', e => {
+        if (currentView === 'all' || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      plansContainer.addEventListener('touchend', e => {
+        if (currentView === 'all' || !startX) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = 0;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const idx = planIds.indexOf(currentView);
+          if (dx < 0 && idx < planIds.length - 1) setView(planIds[idx + 1], true);
+          if (dx > 0 && idx > 0) setView(planIds[idx - 1], true);
+        }
+      }, { passive: true });
+
+      // Optional URL hash/query deep link (e.g. ?view=rest-03 or #rest-03)
+      const params = new URLSearchParams(window.location.search);
+      const initialView = params.get('view') || (window.location.hash ? window.location.hash.slice(1) : '');
+      if (initialView && planIds.includes(initialView)) {
+        setView(initialView, false);
+      }
+
+      // Lightbox Gallery Preview (groups all 5 photos per restaurant)
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+
+      const lbTriggers = Array.from(document.querySelectorAll('[data-lb-src]'));
+      let lbItems = [];
+      let lbIdx = 0;
+
+      function renderLb() {
+        const item = lbItems[lbIdx];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.cap;
+        lbCaption.textContent = item.cap;
+        lbCounter.textContent = (lbIdx + 1) + ' / ' + lbItems.length;
+        lbPrev.disabled = lbIdx <= 0;
+        lbNext.disabled = lbIdx >= lbItems.length - 1;
+      }
+
+      function openLb(group, src) {
+        lbItems = lbTriggers
+          .filter(el => el.dataset.lbGroup === group)
+          .map(el => ({ src: el.dataset.lbSrc, cap: el.dataset.lbCap }));
+        lbIdx = Math.max(0, lbItems.findIndex(item => item.src === src));
+        renderLb();
+        lightbox.classList.add('is-open');
+        document.body.classList.add('lightbox-open');
+      }
+
+      function closeLb() {
+        lightbox.classList.remove('is-open');
+        document.body.classList.remove('lightbox-open');
+      }
+
+      lbTriggers.forEach(el => {
+        el.addEventListener('click', () => openLb(el.dataset.lbGroup, el.dataset.lbSrc));
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox || e.target.id === 'lbStage') closeLb();
+      });
+
+      lbPrev.addEventListener('click', () => {
+        if (lbIdx > 0) { lbIdx--; renderLb(); }
+      });
+
+      lbNext.addEventListener('click', () => {
+        if (lbIdx < lbItems.length - 1) { lbIdx++; renderLb(); }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft' && lbIdx > 0) { lbIdx--; renderLb(); }
+        if (e.key === 'ArrowRight' && lbIdx < lbItems.length - 1) { lbIdx++; renderLb(); }
+      });
+
+      // Swipe inside lightbox
+      let lbStartX = 0;
+      lightbox.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) lbStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', e => {
+        if (!lbStartX) return;
+        const dx = e.changedTouches[0].clientX - lbStartX;
+        lbStartX = 0;
+        if (dx < -50 && lbIdx < lbItems.length - 1) { lbIdx++; renderLb(); }
+        if (dx > 50 && lbIdx > 0) { lbIdx--; renderLb(); }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
