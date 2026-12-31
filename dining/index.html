@@ -1078,6 +1078,24 @@
       color: var(--accent);
     }
 
+    .gallery-frame,
+    .dish-card-img {
+      background: linear-gradient(110deg, #EFECE4 30%, #F5F2EA 50%, #EFECE4 70%);
+      background-size: 200% 100%;
+      animation: paperShimmer 1.6s ease-in-out infinite;
+    }
+
+    @keyframes paperShimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .gallery-frame.is-loaded,
+    .dish-card-img.is-loaded {
+      animation: none;
+      background: var(--paper-tint);
+    }
+
     /* Full-Screen Image Lightbox */
     .lightbox {
       position: fixed;
@@ -1271,16 +1289,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--mixed">
-            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-1.jpg" data-lb-cap="明日家庭料理 · 临街木质吧台与窗边双人桌">
-              <img src="photos/r1-1.jpg" alt="明日家庭料理临街木质吧台与窗边双人桌" loading="eager">
+            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-1.webp" data-lb-cap="明日家庭料理 · 临街木质吧台与窗边双人桌">
+              <img src="photos/r1-1.webp" alt="明日家庭料理临街木质吧台与窗边双人桌" loading="eager" fetchpriority="high" decoding="async">
               <span class="gallery-tag">窗边双人位</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-2.jpg" data-lb-cap="明日家庭料理 · 暖木色极简室内餐桌">
-              <img src="photos/r1-2.jpg" alt="明日家庭料理暖木色极简室内餐桌" loading="eager">
+            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-2.webp" data-lb-cap="明日家庭料理 · 暖木色极简室内餐桌">
+              <img src="photos/r1-2.webp" alt="明日家庭料理暖木色极简室内餐桌" loading="eager" fetchpriority="high" decoding="async">
               <span class="gallery-tag">室内原木区</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-3.jpg" data-lb-cap="明日家庭料理 · 白色波纹极简门头（平苑街 103 号）">
-              <img src="photos/r1-3.jpg" alt="明日家庭料理白色波纹门头" loading="eager">
+            <button class="gallery-frame" type="button" data-lb-group="rest-01" data-lb-src="photos/r1-3.webp" data-lb-cap="明日家庭料理 · 白色波纹极简门头（平苑街 103 号）">
+              <img src="photos/r1-3.webp" alt="明日家庭料理白色波纹门头" loading="eager" fetchpriority="high" decoding="async">
               <span class="gallery-tag">街角门头</span>
             </button>
           </div>
@@ -1319,24 +1337,24 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid">
-            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-1.jpg" data-lb-cap="明日家庭料理 · TOP 1 滑蛋蟹棒炒时蔬">
-              <span class="dish-card-img"><img src="dishes/r1-1.jpg" alt="滑蛋蟹棒炒时蔬" loading="eager"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-1.webp" data-lb-cap="明日家庭料理 · TOP 1 滑蛋蟹棒炒时蔬">
+              <span class="dish-card-img"><img src="dishes/r1-1.webp" alt="滑蛋蟹棒炒时蔬" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">滑蛋蟹棒炒时蔬</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-2.jpg" data-lb-cap="明日家庭料理 · TOP 2 九宫格寿司">
-              <span class="dish-card-img"><img src="dishes/r1-2.jpg" alt="九宫格寿司" loading="eager"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-2.webp" data-lb-cap="明日家庭料理 · TOP 2 九宫格寿司">
+              <span class="dish-card-img"><img src="dishes/r1-2.webp" alt="九宫格寿司" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">九宫格寿司</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-3.jpg" data-lb-cap="明日家庭料理 · TOP 3 照烧汁鸡扒饭">
-              <span class="dish-card-img"><img src="dishes/r1-3.jpg" alt="照烧汁鸡扒饭" loading="eager"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-3.webp" data-lb-cap="明日家庭料理 · TOP 3 照烧汁鸡扒饭">
+              <span class="dish-card-img"><img src="dishes/r1-3.webp" alt="照烧汁鸡扒饭" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">照烧汁鸡扒饭</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-4.jpg" data-lb-cap="明日家庭料理 · TOP 4 波子寿司">
-              <span class="dish-card-img"><img src="dishes/r1-4.jpg" alt="波子寿司" loading="eager"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-4.webp" data-lb-cap="明日家庭料理 · TOP 4 波子寿司">
+              <span class="dish-card-img"><img src="dishes/r1-4.webp" alt="波子寿司" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">波子寿司</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-5.jpg" data-lb-cap="明日家庭料理 · TOP 5 蜜渍小番茄">
-              <span class="dish-card-img"><img src="dishes/r1-5.jpg" alt="蜜渍小番茄" loading="eager"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-01" data-lb-src="dishes/r1-5.webp" data-lb-cap="明日家庭料理 · TOP 5 蜜渍小番茄">
+              <span class="dish-card-img"><img src="dishes/r1-5.webp" alt="蜜渍小番茄" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">蜜渍小番茄</span>
             </button>
           </div>
@@ -1382,16 +1400,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--landscape">
-            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-1.jpg" data-lb-cap="SMILE SMEAL · 原木双人桌与暖光开放吧台">
-              <img src="photos/r2-1.jpg" alt="SMILE SMEAL原木双人桌与暖光开放吧台" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-1.webp" data-lb-cap="SMILE SMEAL · 原木双人桌与暖光开放吧台">
+              <img src="photos/r2-1.webp" alt="SMILE SMEAL原木双人桌与暖光开放吧台" loading="lazy" decoding="async">
               <span class="gallery-tag">原木餐桌区</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-2.jpg" data-lb-cap="SMILE SMEAL · 木质隔断半私密卡座">
-              <img src="photos/r2-2.jpg" alt="SMILE SMEAL木质隔断半私密卡座" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-2.webp" data-lb-cap="SMILE SMEAL · 木质隔断半私密卡座">
+              <img src="photos/r2-2.webp" alt="SMILE SMEAL木质隔断半私密卡座" loading="lazy" decoding="async">
               <span class="gallery-tag">半隔断卡座</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-3.jpg" data-lb-cap="SMILE SMEAL · 门店外观与菜单灯箱">
-              <img src="photos/r2-3.jpg" alt="SMILE SMEAL门店外观" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-02" data-lb-src="photos/r2-3.webp" data-lb-cap="SMILE SMEAL · 门店外观与菜单灯箱">
+              <img src="photos/r2-3.webp" alt="SMILE SMEAL门店外观" loading="lazy" decoding="async">
               <span class="gallery-tag">门店入口</span>
             </button>
           </div>
@@ -1430,24 +1448,24 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid">
-            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-1.jpg" data-lb-cap="SMILE SMEAL · TOP 1 岩烤芝士雪花牛排">
-              <span class="dish-card-img"><img src="dishes/r2-1.jpg" alt="岩烤芝士雪花牛排" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-1.webp" data-lb-cap="SMILE SMEAL · TOP 1 岩烤芝士雪花牛排">
+              <span class="dish-card-img"><img src="dishes/r2-1.webp" alt="岩烤芝士雪花牛排" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">岩烤芝士雪花牛排</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-2.jpg" data-lb-cap="SMILE SMEAL · TOP 2 岩烤特选雪花牛排">
-              <span class="dish-card-img"><img src="dishes/r2-2.jpg" alt="岩烤特选雪花牛排" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-2.webp" data-lb-cap="SMILE SMEAL · TOP 2 岩烤特选雪花牛排">
+              <span class="dish-card-img"><img src="dishes/r2-2.webp" alt="岩烤特选雪花牛排" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">岩烤特选雪花牛排</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-3.jpg" data-lb-cap="SMILE SMEAL · TOP 3 岩烤鲜花椒麻辣雪花牛排">
-              <span class="dish-card-img"><img src="dishes/r2-3.jpg" alt="岩烤鲜花椒麻辣雪花牛排" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-3.webp" data-lb-cap="SMILE SMEAL · TOP 3 岩烤鲜花椒麻辣雪花牛排">
+              <span class="dish-card-img"><img src="dishes/r2-3.webp" alt="岩烤鲜花椒麻辣雪花牛排" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">鲜花椒麻辣牛排</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-4.jpg" data-lb-cap="SMILE SMEAL · TOP 4 吞拿鱼缤纷鲜蔬沙拉">
-              <span class="dish-card-img"><img src="dishes/r2-4.jpg" alt="吞拿鱼缤纷鲜蔬沙拉" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-4.webp" data-lb-cap="SMILE SMEAL · TOP 4 吞拿鱼缤纷鲜蔬沙拉">
+              <span class="dish-card-img"><img src="dishes/r2-4.webp" alt="吞拿鱼缤纷鲜蔬沙拉" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">吞拿鱼鲜蔬沙拉</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-5.jpg" data-lb-cap="SMILE SMEAL · TOP 5 蟹脚棒">
-              <span class="dish-card-img"><img src="dishes/r2-5.jpg" alt="蟹脚棒" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-02" data-lb-src="dishes/r2-5.webp" data-lb-cap="SMILE SMEAL · TOP 5 蟹脚棒">
+              <span class="dish-card-img"><img src="dishes/r2-5.webp" alt="蟹脚棒" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">蟹脚棒</span>
             </button>
           </div>
@@ -1493,16 +1511,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--wide">
-            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-1.jpg" data-lb-cap="莱赛瑞 · 36 层挑高落地窗城市夜景">
-              <img src="photos/r3-1.jpg" alt="莱赛瑞36层落地窗夜景" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-1.webp" data-lb-cap="莱赛瑞 · 36 层挑高落地窗城市夜景">
+              <img src="photos/r3-1.webp" alt="莱赛瑞36层落地窗夜景" loading="lazy" decoding="async">
               <span class="gallery-tag">36F 高空夜景</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-2.jpg" data-lb-cap="莱赛瑞 · 餐厅挑高大厅与卡座全景">
-              <img src="photos/r3-2.jpg" alt="莱赛瑞用餐大厅" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-2.webp" data-lb-cap="莱赛瑞 · 餐厅挑高大厅与卡座全景">
+              <img src="photos/r3-2.webp" alt="莱赛瑞用餐大厅" loading="lazy" decoding="async">
               <span class="gallery-tag">挑高大厅</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-3.jpg" data-lb-cap="莱赛瑞 · 樱花树装饰与中式灯笼吊灯">
-              <img src="photos/r3-3.jpg" alt="莱赛瑞樱花树与灯笼装饰" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-03" data-lb-src="photos/r3-3.webp" data-lb-cap="莱赛瑞 · 樱花树装饰与中式灯笼吊灯">
+              <img src="photos/r3-3.webp" alt="莱赛瑞樱花树与灯笼装饰" loading="lazy" decoding="async">
               <span class="gallery-tag">内景布景</span>
             </button>
           </div>
@@ -1541,20 +1559,20 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid dish-grid--4">
-            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-1.jpg" data-lb-cap="莱赛瑞 · TOP 1 青柠冬阴功海鲜汤">
-              <span class="dish-card-img"><img src="dishes/r3-1.jpg" alt="青柠冬阴功海鲜汤" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-1.webp" data-lb-cap="莱赛瑞 · TOP 1 青柠冬阴功海鲜汤">
+              <span class="dish-card-img"><img src="dishes/r3-1.webp" alt="青柠冬阴功海鲜汤" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">青柠冬阴功海鲜汤</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-2.jpg" data-lb-cap="莱赛瑞 · TOP 2 椰香脆脆咖喱皇大虾">
-              <span class="dish-card-img"><img src="dishes/r3-2.jpg" alt="椰香脆脆咖喱皇大虾" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-2.webp" data-lb-cap="莱赛瑞 · TOP 2 椰香脆脆咖喱皇大虾">
+              <span class="dish-card-img"><img src="dishes/r3-2.webp" alt="椰香脆脆咖喱皇大虾" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">椰香脆脆咖喱皇大虾</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-3.jpg" data-lb-cap="莱赛瑞 · TOP 3 满口留香斑斓叶黄油多士">
-              <span class="dish-card-img"><img src="dishes/r3-3.jpg" alt="满口留香斑斓叶黄油多士" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-3.webp" data-lb-cap="莱赛瑞 · TOP 3 满口留香斑斓叶黄油多士">
+              <span class="dish-card-img"><img src="dishes/r3-3.webp" alt="满口留香斑斓叶黄油多士" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">斑斓叶黄油多士</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-4.jpg" data-lb-cap="莱赛瑞 · TOP 4 马拉盏炒空心菜">
-              <span class="dish-card-img"><img src="dishes/r3-4.jpg" alt="马拉盏炒空心菜" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-03" data-lb-src="dishes/r3-4.webp" data-lb-cap="莱赛瑞 · TOP 4 马拉盏炒空心菜">
+              <span class="dish-card-img"><img src="dishes/r3-4.webp" alt="马拉盏炒空心菜" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">马拉盏炒空心菜</span>
             </button>
           </div>
@@ -1600,16 +1618,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--portrait">
-            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-1.jpg" data-lb-cap="栀子花开 · 白色花艺云雾吊顶与弧形卡座">
-              <img src="photos/r4-1.jpg" alt="栀子花开白色花艺云雾吊顶与弧形卡座" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-1.webp" data-lb-cap="栀子花开 · 白色花艺云雾吊顶与弧形卡座">
+              <img src="photos/r4-1.webp" alt="栀子花开白色花艺云雾吊顶与弧形卡座" loading="lazy" decoding="async">
               <span class="gallery-tag">花艺云雾厅</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-2.jpg" data-lb-cap="栀子花开 · 室内木梁与暖光卡座视角">
-              <img src="photos/r4-2.jpg" alt="栀子花开室内卡座" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-2.webp" data-lb-cap="栀子花开 · 室内木梁与暖光卡座视角">
+              <img src="photos/r4-2.webp" alt="栀子花开室内卡座" loading="lazy" decoding="async">
               <span class="gallery-tag">暖光卡座</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-3.jpg" data-lb-cap="栀子花开 · 绿植暖灯入口门头">
-              <img src="photos/r4-3.jpg" alt="栀子花开门头外观" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-04" data-lb-src="photos/r4-3.webp" data-lb-cap="栀子花开 · 绿植暖灯入口门头">
+              <img src="photos/r4-3.webp" alt="栀子花开门头外观" loading="lazy" decoding="async">
               <span class="gallery-tag">绿植门头</span>
             </button>
           </div>
@@ -1648,24 +1666,24 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid">
-            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-1.jpg" data-lb-cap="栀子花开 · TOP 1 椒香野菌鱼">
-              <span class="dish-card-img"><img src="dishes/r4-1.jpg" alt="椒香野菌鱼" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-1.webp" data-lb-cap="栀子花开 · TOP 1 椒香野菌鱼">
+              <span class="dish-card-img"><img src="dishes/r4-1.webp" alt="椒香野菌鱼" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">椒香野菌鱼</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-2.jpg" data-lb-cap="栀子花开 · TOP 2 毛辣果炒空心菜">
-              <span class="dish-card-img"><img src="dishes/r4-2.jpg" alt="毛辣果炒空心菜" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-2.webp" data-lb-cap="栀子花开 · TOP 2 毛辣果炒空心菜">
+              <span class="dish-card-img"><img src="dishes/r4-2.webp" alt="毛辣果炒空心菜" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">毛辣果炒空心菜</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-3.jpg" data-lb-cap="栀子花开 · TOP 3 贵州烤鸡">
-              <span class="dish-card-img"><img src="dishes/r4-3.jpg" alt="贵州烤鸡" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-3.webp" data-lb-cap="栀子花开 · TOP 3 贵州烤鸡">
+              <span class="dish-card-img"><img src="dishes/r4-3.webp" alt="贵州烤鸡" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">贵州烤鸡</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-4.jpg" data-lb-cap="栀子花开 · TOP 4 金沙肉松罗氏虾">
-              <span class="dish-card-img"><img src="dishes/r4-4.jpg" alt="金沙肉松罗氏虾" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-4.webp" data-lb-cap="栀子花开 · TOP 4 金沙肉松罗氏虾">
+              <span class="dish-card-img"><img src="dishes/r4-4.webp" alt="金沙肉松罗氏虾" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">金沙肉松罗氏虾</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-5.jpg" data-lb-cap="栀子花开 · TOP 5 紫苏凉拌荷包蛋">
-              <span class="dish-card-img"><img src="dishes/r4-5.jpg" alt="紫苏凉拌荷包蛋" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-04" data-lb-src="dishes/r4-5.webp" data-lb-cap="栀子花开 · TOP 5 紫苏凉拌荷包蛋">
+              <span class="dish-card-img"><img src="dishes/r4-5.webp" alt="紫苏凉拌荷包蛋" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">紫苏凉拌荷包蛋</span>
             </button>
           </div>
@@ -1711,16 +1729,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--mixed">
-            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-1.jpg" data-lb-cap="野茶花 · 矮石墙半隔断原木桌与绿植">
-              <img src="photos/r5-1.jpg" alt="野茶花矮石墙半隔断原木桌" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-1.webp" data-lb-cap="野茶花 · 矮石墙半隔断原木桌与绿植">
+              <img src="photos/r5-1.webp" alt="野茶花矮石墙半隔断原木桌" loading="lazy" decoding="async">
               <span class="gallery-tag">石墙半隔断</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-2.jpg" data-lb-cap="野茶花 · 织布方灯笼与深木卡座区">
-              <img src="photos/r5-2.jpg" alt="野茶花织布灯笼与深木卡座" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-2.webp" data-lb-cap="野茶花 · 织布方灯笼与深木卡座区">
+              <img src="photos/r5-2.webp" alt="野茶花织布灯笼与深木卡座" loading="lazy" decoding="async">
               <span class="gallery-tag">深木卡座区</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-3.jpg" data-lb-cap="野茶花 · 立体红茶花艺术墙门头">
-              <img src="photos/r5-3.jpg" alt="野茶花红茶花艺术墙门头" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-05" data-lb-src="photos/r5-3.webp" data-lb-cap="野茶花 · 立体红茶花艺术墙门头">
+              <img src="photos/r5-3.webp" alt="野茶花红茶花艺术墙门头" loading="lazy" decoding="async">
               <span class="gallery-tag">茶花艺术门头</span>
             </button>
           </div>
@@ -1759,24 +1777,24 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid">
-            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-1.jpg" data-lb-cap="野茶花 · TOP 1 铜锅油焖鸡">
-              <span class="dish-card-img"><img src="dishes/r5-1.jpg" alt="铜锅油焖鸡" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-1.webp" data-lb-cap="野茶花 · TOP 1 铜锅油焖鸡">
+              <span class="dish-card-img"><img src="dishes/r5-1.webp" alt="铜锅油焖鸡" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">铜锅油焖鸡</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-2.jpg" data-lb-cap="野茶花 · TOP 2 洱海手撕海鲈鱼">
-              <span class="dish-card-img"><img src="dishes/r5-2.jpg" alt="洱海手撕海鲈鱼" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-2.webp" data-lb-cap="野茶花 · TOP 2 洱海手撕海鲈鱼">
+              <span class="dish-card-img"><img src="dishes/r5-2.webp" alt="洱海手撕海鲈鱼" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">洱海手撕海鲈鱼</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-3.jpg" data-lb-cap="野茶花 · TOP 3 毛辣果酸汤鱼">
-              <span class="dish-card-img"><img src="dishes/r5-3.jpg" alt="毛辣果酸汤鱼" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-3.webp" data-lb-cap="野茶花 · TOP 3 毛辣果酸汤鱼">
+              <span class="dish-card-img"><img src="dishes/r5-3.webp" alt="毛辣果酸汤鱼" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">毛辣果酸汤鱼</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-4.jpg" data-lb-cap="野茶花 · TOP 4 奶油菌子烧明虾">
-              <span class="dish-card-img"><img src="dishes/r5-4.jpg" alt="奶油菌子烧明虾" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-4.webp" data-lb-cap="野茶花 · TOP 4 奶油菌子烧明虾">
+              <span class="dish-card-img"><img src="dishes/r5-4.webp" alt="奶油菌子烧明虾" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">奶油菌子烧明虾</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-5.jpg" data-lb-cap="野茶花 · TOP 5 烧椒酱佐包浆豆腐">
-              <span class="dish-card-img"><img src="dishes/r5-5.jpg" alt="烧椒酱佐包浆豆腐" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-05" data-lb-src="dishes/r5-5.webp" data-lb-cap="野茶花 · TOP 5 烧椒酱佐包浆豆腐">
+              <span class="dish-card-img"><img src="dishes/r5-5.webp" alt="烧椒酱佐包浆豆腐" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">烧椒酱包浆豆腐</span>
             </button>
           </div>
@@ -1822,16 +1840,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--portrait">
-            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-1.jpg" data-lb-cap="泰美丽 · 藤编吊灯与暖黄木桌花园卡座">
-              <img src="photos/r6-1.jpg" alt="泰美丽藤编吊灯与花园卡座" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-1.webp" data-lb-cap="泰美丽 · 藤编吊灯与暖黄木桌花园卡座">
+              <img src="photos/r6-1.webp" alt="泰美丽藤编吊灯与花园卡座" loading="lazy" decoding="async">
               <span class="gallery-tag">花园卡座</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-2.jpg" data-lb-cap="泰美丽 · 绿色拱窗与白绿编织椅靠窗位">
-              <img src="photos/r6-2.jpg" alt="泰美丽绿色拱窗靠窗位" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-2.webp" data-lb-cap="泰美丽 · 绿色拱窗与白绿编织椅靠窗位">
+              <img src="photos/r6-2.webp" alt="泰美丽绿色拱窗靠窗位" loading="lazy" decoding="async">
               <span class="gallery-tag">拱窗桌位</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-3.jpg" data-lb-cap="泰美丽 · 绿植招牌入口门面">
-              <img src="photos/r6-3.jpg" alt="泰美丽绿植入口门面" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-06" data-lb-src="photos/r6-3.webp" data-lb-cap="泰美丽 · 绿植招牌入口门面">
+              <img src="photos/r6-3.webp" alt="泰美丽绿植入口门面" loading="lazy" decoding="async">
               <span class="gallery-tag">入口门面</span>
             </button>
           </div>
@@ -1870,24 +1888,24 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid">
-            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-1.jpg" data-lb-cap="泰美丽 · TOP 1 泰式炭烧猪颈肉">
-              <span class="dish-card-img"><img src="dishes/r6-1.jpg" alt="泰式炭烧猪颈肉" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-1.webp" data-lb-cap="泰美丽 · TOP 1 泰式炭烧猪颈肉">
+              <span class="dish-card-img"><img src="dishes/r6-1.webp" alt="泰式炭烧猪颈肉" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">泰式炭烧猪颈肉</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-2.jpg" data-lb-cap="泰美丽 · TOP 2 冬阴功海鲜汤">
-              <span class="dish-card-img"><img src="dishes/r6-2.jpg" alt="冬阴功海鲜汤" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-2.webp" data-lb-cap="泰美丽 · TOP 2 冬阴功海鲜汤">
+              <span class="dish-card-img"><img src="dishes/r6-2.webp" alt="冬阴功海鲜汤" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">冬阴功海鲜汤</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-3.jpg" data-lb-cap="泰美丽 · TOP 3 泰国飞天酱炒空心菜">
-              <span class="dish-card-img"><img src="dishes/r6-3.jpg" alt="泰国飞天酱炒空心菜" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-3.webp" data-lb-cap="泰美丽 · TOP 3 泰国飞天酱炒空心菜">
+              <span class="dish-card-img"><img src="dishes/r6-3.webp" alt="泰国飞天酱炒空心菜" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">飞天酱炒空心菜</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-4.jpg" data-lb-cap="泰美丽 · TOP 4 建兴古法咖喱罗氏虾">
-              <span class="dish-card-img"><img src="dishes/r6-4.jpg" alt="建兴古法咖喱罗氏虾" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-4.webp" data-lb-cap="泰美丽 · TOP 4 建兴古法咖喱罗氏虾">
+              <span class="dish-card-img"><img src="dishes/r6-4.webp" alt="建兴古法咖喱罗氏虾" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">古法咖喱罗氏虾</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-5.jpg" data-lb-cap="泰美丽 · TOP 5 酥掉渣酥皮咖喱牛腩">
-              <span class="dish-card-img"><img src="dishes/r6-5.jpg" alt="酥掉渣酥皮咖喱牛腩" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-06" data-lb-src="dishes/r6-5.webp" data-lb-cap="泰美丽 · TOP 5 酥掉渣酥皮咖喱牛腩">
+              <span class="dish-card-img"><img src="dishes/r6-5.webp" alt="酥掉渣酥皮咖喱牛腩" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">酥皮咖喱牛腩</span>
             </button>
           </div>
@@ -1933,16 +1951,16 @@
             <span class="gallery-hint">点击图片可放大浏览</span>
           </div>
           <div class="gallery gallery--portrait">
-            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-1.jpg" data-lb-cap="Al Barari · 洞穴纱幔顶棚与米白拱形壁灯沙发区">
-              <img src="photos/r7-1.jpg" alt="Al Barari洞穴纱幔与壁灯沙发区" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-1.webp" data-lb-cap="Al Barari · 洞穴纱幔顶棚与米白拱形壁灯沙发区">
+              <img src="photos/r7-1.webp" alt="Al Barari洞穴纱幔与壁灯沙发区" loading="lazy" decoding="async">
               <span class="gallery-tag">洞穴沙发区</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-2.jpg" data-lb-cap="Al Barari · 橄榄树绿植与原木双人桌椅">
-              <img src="photos/r7-2.jpg" alt="Al Barari橄榄树与原木双人桌" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-2.webp" data-lb-cap="Al Barari · 橄榄树绿植与原木双人桌椅">
+              <img src="photos/r7-2.webp" alt="Al Barari橄榄树与原木双人桌" loading="lazy" decoding="async">
               <span class="gallery-tag">双人餐桌区</span>
             </button>
-            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-3.jpg" data-lb-cap="Al Barari · 夜间暖光奶油色拱门入口">
-              <img src="photos/r7-3.jpg" alt="Al Barari夜间拱门入口" loading="lazy">
+            <button class="gallery-frame" type="button" data-lb-group="rest-07" data-lb-src="photos/r7-3.webp" data-lb-cap="Al Barari · 夜间暖光奶油色拱门入口">
+              <img src="photos/r7-3.webp" alt="Al Barari夜间拱门入口" loading="lazy" decoding="async">
               <span class="gallery-tag">拱门入口</span>
             </button>
           </div>
@@ -1981,24 +1999,24 @@
             <span class="gallery-hint">点击菜品图可放大</span>
           </div>
           <div class="dish-grid">
-            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-1.jpg" data-lb-cap="Al Barari · TOP 1 秘境羊排">
-              <span class="dish-card-img"><img src="dishes/r7-1.jpg" alt="秘境羊排" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-1.webp" data-lb-cap="Al Barari · TOP 1 秘境羊排">
+              <span class="dish-card-img"><img src="dishes/r7-1.webp" alt="秘境羊排" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">秘境羊排</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-2.jpg" data-lb-cap="Al Barari · TOP 2 开心果水果披萨">
-              <span class="dish-card-img"><img src="dishes/r7-2.jpg" alt="开心果水果披萨" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-2.webp" data-lb-cap="Al Barari · TOP 2 开心果水果披萨">
+              <span class="dish-card-img"><img src="dishes/r7-2.webp" alt="开心果水果披萨" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">开心果水果披萨</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-3.jpg" data-lb-cap="Al Barari · TOP 3 炭烤鸽子 Roast Pigeon">
-              <span class="dish-card-img"><img src="dishes/r7-3.jpg" alt="炭烤鸽子" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-3.webp" data-lb-cap="Al Barari · TOP 3 炭烤鸽子 Roast Pigeon">
+              <span class="dish-card-img"><img src="dishes/r7-3.webp" alt="炭烤鸽子" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">炭烤鸽子</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-4.jpg" data-lb-cap="Al Barari · TOP 4 沙子慢烤肉饼">
-              <span class="dish-card-img"><img src="dishes/r7-4.jpg" alt="沙子慢烤肉饼" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-4.webp" data-lb-cap="Al Barari · TOP 4 沙子慢烤肉饼">
+              <span class="dish-card-img"><img src="dishes/r7-4.webp" alt="沙子慢烤肉饼" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">沙子慢烤肉饼</span>
             </button>
-            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-5.jpg" data-lb-cap="Al Barari · TOP 5 沙漠秘境冰淇淋">
-              <span class="dish-card-img"><img src="dishes/r7-5.jpg" alt="沙漠秘境冰淇淋" loading="lazy"></span>
+            <button class="dish-card" type="button" data-lb-group="rest-07" data-lb-src="dishes/r7-5.webp" data-lb-cap="Al Barari · TOP 5 沙漠秘境冰淇淋">
+              <span class="dish-card-img"><img src="dishes/r7-5.webp" alt="沙漠秘境冰淇淋" loading="lazy" decoding="async"></span>
               <span class="dish-card-name">沙漠秘境冰淇淋</span>
             </button>
           </div>
@@ -2161,6 +2179,13 @@
       if (initialView && planIds.includes(initialView)) {
         setView(initialView, false);
       }
+
+      // Stop shimmer placeholder once each image finishes decoding
+      document.querySelectorAll('.gallery-frame img, .dish-card-img img').forEach(img => {
+        const mark = () => img.parentElement && img.parentElement.classList.add('is-loaded');
+        if (img.complete && img.naturalWidth > 0) mark();
+        else img.addEventListener('load', mark, { once: true });
+      });
 
       // Lightbox Gallery Preview (groups all 5 photos per restaurant)
       const lightbox = document.getElementById('lightbox');
